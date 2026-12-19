@@ -356,10 +356,10 @@ figure{flex:none}
     <input id="f-acces" value="Parking gratuit sur place">
     </div>
     <div data-need="retour" hidden>
-    <label for="f-photos">Photos de l'évènement (1 à 10)</label>
+    <label for="f-photos">Photos ou vidéos de l'évènement (1 à 10)</label>
     <div class="photos" id="photos"></div>
-    <input id="f-photos" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
-    <p class="hint">Sélectionnez plusieurs photos d'un coup. Elles se disposent seules selon leur nombre et se recadrent. La photo 1 fait la couverture, chaque autre photo devient une page du carrousel. Faites glisser une vignette pour changer l'ordre des photos, ou touchez-la pour la mettre en couverture.</p>
+    <input id="f-photos" type="file" multiple accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.heic,.heif,.mp4,.mov,.m4v,.webm">
+    <p class="hint">Sélectionnez plusieurs photos d'un coup. Elles se disposent seules selon leur nombre et se recadrent. La photo 1 fait la couverture, chaque autre photo devient une page du carrousel. Faites glisser une vignette pour changer l'ordre des photos, ou touchez-la pour la mettre en couverture. Une vidéo (▶) est habillée comme une photo et se télécharge en vidéo (bouton MP4), avec son son : l'enregistrement dure le temps de la vidéo, 60 s au plus.</p>
     <label>Les 3 chiffres de la soirée</label>
     <div class="row3">
       <input id="f-st1" value="32" aria-label="Chiffre 1"><input id="f-sl1" value="participants" aria-label="Libellé 1">
@@ -3279,7 +3279,7 @@ function gray(c){const x=c.getContext('2d');const px=x.getImageData(0,0,c.width,
 let PT=null,PTs=null,PF=null,PFs=null,PO=null,POs=null,PC=null,PCs=null;const SPS={},SPH={};function photo(i){return i==='pt'?PT:i==='pf'?PF:i==='po'?PO:i==='pc'?PC:i==='pa'?PA:/^[sf]\d$/.test(i)?SPH[i]||null:P[i]||null}
 const FILT='filter' in CanvasRenderingContext2D.prototype;
 function coverImg(c,im,x,y,w,h,cr){const z=cr?cr.z:1,fx=cr?cr.x:.5,fy=cr?cr.y:.5,b=cr&&cr.b?cr.b:1;const r=Math.max(w/im.width,h/im.height)*z;const dw=im.width*r,dh=im.height*r;
-  c.save();if(b!==1&&FILT)c.filter=`brightness(${b})`;c.drawImage(im,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh);c.restore();
+  c.save();{let fl=b!==1?`brightness(${b})`:'';if(im.tagName==='VIDEO'&&$('f-nb').checked)fl='grayscale(1) contrast(1.15) '+fl;if(fl&&FILT)c.filter=fl}c.drawImage(im,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh);c.restore();
   if(b!==1&&!FILT){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();if(b>1){c.globalCompositeOperation='screen';c.fillStyle=`rgba(255,255,255,${Math.min(.8,(b-1)*.6)})`}else{c.fillStyle=`rgba(0,0,0,${(1-b)*.8})`}c.fillRect(x,y,w,h);c.restore()}}
 const CR=[];const crOf=i=>CR[i]||(CR[i]={z:1,x:.5,y:.5,b:1});
 /* Remplit un cadre avec la photo i ; sinon l'image de la banque sur fond sable ; sinon un fond vide. */
@@ -3730,11 +3730,35 @@ function ui(){
   $('tabs').innerHTML=VISUALS.map(v=>`<button type="button" role="tab" data-t="${v.id}" aria-selected="${v.id===S.tab}">${v.name}</button>`).join('');
   const v=VISUALS.find(x=>x.id===S.tab)||VISUALS[0];
   $('vtitle').textContent=v.name.replace(/^\d+\. /,'');$('note').innerHTML=NOTES[/^p\d+$/.test(v.id)?'photo':v.id];
-  $('formats').innerHTML=v.html==='vcf'?`<div class="vcfbox"><div class="phone" id="vcf-prev"></div><div class="vcfside"><button type="button" class="btn" data-vcf>Télécharger la fiche contact (.vcf)</button><p>Envoyez le fichier par SMS, WhatsApp ou e-mail : il s'ouvre directement dans Contacts (iPhone et Android), avec la photo.</p><canvas id="vcf-qr" width="320" height="320" aria-label="QR code de la fiche contact"></canvas><p>Ou scannez ce QR code avec l'appareil photo du téléphone pour enregistrer le contact.</p></div></div>`:v.html?`<div class="sigbox"><div id="sig-prev"></div><div class="sigbtns"><button type="button" class="btn" data-sig="copy">Copier la signature</button><button type="button" class="btn ghost" data-sig="dl">Télécharger (.html)</button></div></div>`:v.fmts.map(fid=>`<figure class="f-${fid}"><canvas id="cv-${fid}" aria-label="${v.name}, ${FMT[fid].label}"></canvas><figcaption><span><b>${FMT[fid].label}</b> ${FMT[fid].size}</span><button type="button" data-dl="${fid}">PNG</button>${v.id==='contact'?'<button type="button" data-vcf>.vcf</button>':''}</figcaption></figure>`).join('');
+  $('formats').innerHTML=v.html==='vcf'?`<div class="vcfbox"><div class="phone" id="vcf-prev"></div><div class="vcfside"><button type="button" class="btn" data-vcf>Télécharger la fiche contact (.vcf)</button><p>Envoyez le fichier par SMS, WhatsApp ou e-mail : il s'ouvre directement dans Contacts (iPhone et Android), avec la photo.</p><canvas id="vcf-qr" width="320" height="320" aria-label="QR code de la fiche contact"></canvas><p>Ou scannez ce QR code avec l'appareil photo du téléphone pour enregistrer le contact.</p></div></div>`:v.html?`<div class="sigbox"><div id="sig-prev"></div><div class="sigbtns"><button type="button" class="btn" data-sig="copy">Copier la signature</button><button type="button" class="btn ghost" data-sig="dl">Télécharger (.html)</button></div></div>`:v.fmts.map(fid=>`<figure class="f-${fid}"><canvas id="cv-${fid}" aria-label="${v.name}, ${FMT[fid].label}"></canvas><figcaption><span><b>${FMT[fid].label}</b> ${FMT[fid].size}</span><button type="button" data-dl="${fid}">${vidIdx(v.id)>=0?'MP4':'PNG'}</button>${v.id==='contact'?'<button type="button" data-vcf>.vcf</button>':''}</figcaption></figure>`).join('');
   draw();if(typeof cropUI==='function')cropUI();
 }
 function draw(){const v=VISUALS.find(x=>x.id===S.tab)||VISUALS[0];if(v.html==='vcf'){vcfPreview();return}if(v.html){const el=$('sig-prev');if(el)el.innerHTML=sigHTML(data());return}v.fmts.forEach(fid=>{const c=$('cv-'+fid);if(c)render(c,v.id,fid,true)})}
 let qt=0;function queue(){clearTimeout(qt);qt=setTimeout(draw,60)}
+/* ---------- Vidéos du retour évènement ---------- */
+function vidIdx(vid){if(S.need!=='retour')return -1;const i=vid==='couv'?0:/^p\d+$/.test(vid)?+vid.slice(1)-1:-1;return i>=0&&isVid(PS[i])?i:-1}
+let RECORDING=false;
+setInterval(()=>{if(RECORDING)return;const i=vidIdx(S.tab);PS.forEach((v,j)=>{if(isVid(v)&&j!==i&&!v.paused)v.pause()});if(i<0)return;const v=PS[i];if(v.paused)v.play().catch(()=>{});draw()},90);
+let AC=null;
+async function recVideo(vid,fid){
+  if(RECORDING){toast('Un enregistrement est déjà en cours');return}
+  const v=PS[vidIdx(vid)];if(!v)return;
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Ce navigateur ne sait pas enregistrer de vidéo : essayez Chrome ou Safari');return}
+  const types=['video/mp4;codecs="avc1.640028,mp4a.40.2"','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';const ext=/mp4/.test(mime)?'mp4':'webm';
+  RECORDING=true;const c=document.createElement('canvas');render(c,vid,fid);
+  const stream=c.captureStream(30);
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')await AC.resume();if(!v._dst){v._src=AC.createMediaElementSource(v);v._dst=AC.createMediaStreamDestination();v._src.connect(v._dst)}v._dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
+  const chunks=[];const rec=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:8e6});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const done=new Promise(r=>rec.onstop=r);
+  v.pause();v.loop=false;v.muted=false;await new Promise(r=>{v.onseeked=()=>{v.onseeked=null;r()};v.currentTime=0});
+  const dur=Math.min(60,v.duration||60),t=$('toast');t.classList.add('on');
+  rec.start(250);await v.play().catch(()=>{});
+  await new Promise(r=>{const step=()=>{render(c,vid,fid);t.textContent=`Enregistrement de la vidéo : ${Math.min(100,Math.round(v.currentTime/dur*100))} %`;if(v.ended||v.currentTime>=dur){r();return}requestAnimationFrame(step)};requestAnimationFrame(step)});
+  v.pause();rec.stop();await done;v.muted=true;v.loop=true;RECORDING=false;t.classList.remove('on');
+  const name=fname(vid,fid).replace(/\.png$/,'.'+ext);give(name,new Blob(chunks,{type:mime||'video/webm'}));
+  if(ext==='webm')setTimeout(()=>toast('Vidéo enregistrée en WebM : pour Instagram, utilisez Chrome récent ou Safari (MP4)'),2700);
+}
 
 const SOON=[];
 $('needs').addEventListener('change',e=>{S.need=e.target.value;S.tab=need().vis[0].id;save();ui()});
@@ -3760,7 +3784,8 @@ function makeIllu(){
 Object.assign(T,PACK_T);
 $('f-sigmode').addEventListener('change',()=>{save();ui()});
 $('f-illu').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadImg(f,im=>{S.illu='custom';bankUI();outs();illuSrc=im;makeIllu();draw()})});
-function makePhotos(){P.length=0;PS.forEach((im,i)=>{const c=toCanvas(im,1800);P[i]=$('f-nb').checked?gray(c):c})}
+const isVid=im=>!!im&&im.tagName==='VIDEO';
+function makePhotos(){P.length=0;PS.forEach((im,i)=>{if(isVid(im)){P[i]=im;return}const c=toCanvas(im,1800);P[i]=$('f-nb').checked?gray(c):c})}
 $('f-nb').addEventListener('change',()=>{makeIllu();makePhotos();makePT();draw()});
 const TH=[];
 function makePT(){PT=PTs?($('f-nb').checked?gray(toCanvas(PTs,1800)):toCanvas(PTs,1800)):null;PF=PFs?($('f-nb').checked?gray(toCanvas(PFs,1800)):toCanvas(PFs,1800)):null;PO=POs?($('f-nb').checked?gray(toCanvas(POs,1800)):toCanvas(POs,1800)):null;PC=PCs?($('f-nb').checked?gray(toCanvas(PCs,1800)):toCanvas(PCs,1800)):null;PA=PAs?($('f-nb').checked?gray(toCanvas(PAs,2400)):toCanvas(PAs,2400)):null}
@@ -3804,9 +3829,13 @@ $('crop').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(
  if(!saved_pmois&&[...sel.options].some(o=>o.value===ym))sel.value=ym;featUI(true)}
 $('f-pmois').addEventListener('change',()=>{featUI(false);queue()});
 $('f-pfeat').addEventListener('change',()=>queue());
-function photosUI(){$('photos').innerHTML=TH.map((t,i)=>`<div class="ph"><button type="button" class="pick" data-p="${i}" aria-label="Photo ${i+1}${i?', mettre en premier':', principale'}" style="background-image:url(${t})"></button><b>${i+1}</b><button type="button" class="rm" data-rm="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join('');$('f-photos').disabled=PS.length>=10}
+function photosUI(){$('photos').innerHTML=TH.map((t,i)=>`<div class="ph"><button type="button" class="pick" data-p="${i}" aria-label="Photo ${i+1}${i?', mettre en premier':', principale'}" style="background-image:url(${t})"></button><b>${i+1}${isVid(PS[i])?' ▶':''}</b><button type="button" class="rm" data-rm="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join('');$('f-photos').disabled=PS.length>=10}
 $('f-photos').addEventListener('change',e=>{const fs=[...e.target.files].slice(0,10-PS.length);if(e.target.files.length>fs.length)toast('10 photos au maximum');e.target.value='';
-  fs.forEach(f=>loadImg(f,im=>{if(PS.length>=10)return;PS.push(im);TH.push(toCanvas(im,240).toDataURL('image/jpeg',.8));makePhotos();photosUI();ui()}))});
+  fs.forEach(f=>(/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm)$/i.test(f.name)?loadVid:loadImg)(f,im=>{if(PS.length>=10)return;PS.push(im);TH.push(toCanvas(im,240).toDataURL('image/jpeg',.8));makePhotos();photosUI();ui()}))});
+function loadVid(file,cb){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');
+  v.onerror=()=>toast('Vidéo illisible par ce navigateur : '+file.name);
+  v.onloadeddata=()=>{v.onloadeddata=null;v.width=v.videoWidth;v.height=v.videoHeight;const go=()=>{v.onseeked=null;cb(v)};v.onseeked=go;try{v.currentTime=Math.min(.5,(v.duration||1)/4)}catch(e){go()}};
+  v.src=URL.createObjectURL(file)}
 /* Glisser une vignette pour réordonner les photos (souris et doigt). */
 {let D=null,noClick=false;const box=$('photos');
  box.addEventListener('pointerdown',e=>{const ph=e.target.closest('.ph');if(!ph||e.target.closest('[data-rm]')||e.button>0)return;D={ph,i:[...box.children].indexOf(ph),x:e.clientX,y:e.clientY,on:false,to:-1,id:e.pointerId}});
@@ -3821,7 +3850,7 @@ $('f-photos').addEventListener('change',e=>{const fs=[...e.target.files].slice(0
  box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
  box.addEventListener('click',e=>{if(noClick){e.stopImmediatePropagation();e.preventDefault()}},true);}
 $('photos').addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),p=e.target.closest('[data-p]');
-  if(r){const i=+r.dataset.rm;PS.splice(i,1);TH.splice(i,1);CR.splice(i,1)}else if(p&&+p.dataset.p>0){const i=+p.dataset.p;PS.unshift(PS.splice(i,1)[0]);TH.unshift(TH.splice(i,1)[0]);CR.unshift(CR.splice(i,1)[0])}else return;
+  if(r){const i=+r.dataset.rm;if(isVid(PS[i]))PS[i].pause();PS.splice(i,1);TH.splice(i,1);CR.splice(i,1)}else if(p&&+p.dataset.p>0){const i=+p.dataset.p;PS.unshift(PS.splice(i,1)[0]);TH.unshift(TH.splice(i,1)[0]);CR.unshift(CR.splice(i,1)[0])}else return;
   makePhotos();photosUI();ui()});
 const IDEF={isize:100,ix:0,iy:0,irot:0,iop:100};
 function outs(){$('o-isize').textContent=$('f-isize').value+' %';$('o-ix').textContent=$('f-ix').value;$('o-iy').textContent=$('f-iy').value;$('o-irot').textContent=$('f-irot').value+'°';$('o-iop').textContent=$('f-iop').value+' %';$('f-iback').checked=!!S.iback;$('illu-ctl').hidden=S.illu==='none'||S.need!=='event'}
@@ -3864,7 +3893,7 @@ $('st-tog').addEventListener('click',e=>{const o=$('style').classList.toggle('op
 $('viewer').addEventListener('click',()=>$('viewer').classList.remove('on'));
 $('formats').addEventListener('click',async e=>{const sg=e.target.closest('[data-sig]');if(sg){if(sg.dataset.sig==='copy')copySig();else give(packName('signature.html'),new Blob([sigDoc(data())],{type:'text/html'}));return}
   if(e.target.closest('[data-vcf]')){give(packName('contact.vcf'),new Blob([vcfText()],{type:'text/vcard'}));return}
-  const b=e.target.closest('[data-dl]');if(!b)return;const c=document.createElement('canvas');render(c,S.tab,b.dataset.dl);give(fname(S.tab,b.dataset.dl),await blobOf(c))});
+  const b=e.target.closest('[data-dl]');if(!b)return;if(vidIdx(S.tab)>=0){recVideo(S.tab,b.dataset.dl);return}const c=document.createElement('canvas');render(c,S.tab,b.dataset.dl);give(fname(S.tab,b.dataset.dl),await blobOf(c))});
 const packName=x=>`awa-${slug(data().g.name)}-${slug($('f-anom').value)||'animateur'}-${x}`;
 const vcfText=()=>vcard(data(),PAs?toCanvas(PAs,400).toDataURL('image/jpeg',.82):null);
 async function zip(list,name){
