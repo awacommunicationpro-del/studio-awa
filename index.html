@@ -2830,7 +2830,7 @@ function save(){try{const f={};FIELDS.forEach(k=>f[k]=$('f-'+k).value);localStor
 const logos={};
 function logoImg(color){
   if(logos[color])return logos[color];
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="610 394 700 291.7">${LOGO_PATHS.replace(/#000/g,color)}</svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="291.7" viewBox="610 394 700 291.7">${LOGO_PATHS.replace(/#000/g,color)}</svg>`;
   const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   logos[color]=im;im.onload=()=>queue();return im;
 }
