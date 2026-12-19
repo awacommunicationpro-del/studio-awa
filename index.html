@@ -3848,7 +3848,6 @@ $('formats').addEventListener('pointermove',e=>{if(!drag)return;const b=drag.c.g
   const fid=drag.c.id.slice(3),f=FMT[fid];const sc=Math.max(f.W/im.width,f.H/im.height)*r.z;const exW=(im.width*sc-f.W)/f.W*b.width,exH=(im.height*sc-f.H)/f.H*b.height;
   if(exW>1)r.x=Math.min(1,Math.max(0,drag.x-(e.clientX-drag.sx)/exW));if(exH>1)r.y=Math.min(1,Math.max(0,drag.y-(e.clientY-drag.sy)/exH));cropUI();queue()});
 const endDrag=()=>{drag=null};$('formats').addEventListener('pointerup',endDrag);$('formats').addEventListener('pointercancel',endDrag);
-$('formats').addEventListener('wheel',e=>{const i=curPhoto();if(i===-1||!e.target.closest('canvas'))return;e.preventDefault();const r=crOf(i);r.z=Math.min(3,Math.max(1,r.z*(e.deltaY<0?1.06:1/1.06)));cropUI();queue()},{passive:false});
 
 /* ---------- Téléchargements ---------- */
 const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2600)};
