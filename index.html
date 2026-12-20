@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F3ECE0,#151413);--panel:light-dark(#FBF8F2,#1E1D1B);--ink:light-dark(#141414,#F3ECE0);--mute:light-dark(#6E685E,#A39C90);--line:light-dark(#DCD3C4,#34322E);--acc:#1B6170;--acc-ink:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#FAF6EE,#151413);--panel:light-dark(#FBF8F2,#1E1D1B);--ink:light-dark(#141414,#FAF6EE);--mute:light-dark(#6E685E,#A39C90);--line:light-dark(#DCD3C4,#34322E);--acc:#1B6170;--acc-ink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -57,14 +57,14 @@ details.soon ol{margin:4px 0 0;padding-left:20px}
 [hidden]{display:none!important}
 .files{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.files .btn{min-height:40px;padding:6px 12px;font-size:13px}
 .bank{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.bank button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:#F3ECE0;color:#141414;cursor:pointer;font-size:13px;font-weight:600;min-height:44px}
+.bank button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:#FAF6EE;color:#141414;cursor:pointer;font-size:13px;font-weight:600;min-height:44px}
 .bank button img{width:100%;aspect-ratio:1;object-fit:contain;filter:grayscale(1)}
 .bank button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .bank .none{justify-content:center;aspect-ratio:auto}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .photos:not(:empty){margin-bottom:8px}
 .photos .ph{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.photos .ph button.pick{display:block;width:100%;height:100%;padding:0;border:0;background:#F3ECE0 center/cover no-repeat;cursor:pointer}
+.photos .ph button.pick{display:block;width:100%;height:100%;padding:0;border:0;background:#FAF6EE center/cover no-repeat;cursor:pointer}
 .photos .ph b{position:absolute;left:4px;top:4px;background:#141414;color:#fff;font-size:11px;padding:2px 5px;border-radius:4px;pointer-events:none}
 .photos .ph button.rm{position:absolute;right:2px;top:2px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(20,20,20,.75);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .photos .ph:first-child{box-shadow:inset 0 0 0 3px var(--acc)}
@@ -87,7 +87,7 @@ details.soon ol{margin:4px 0 0;padding-left:20px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .formats{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
 figure{margin:0;display:flex;flex-direction:column;gap:8px}
-figure canvas{display:block;height:auto;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.12);background:#F3ECE0}
+figure canvas{display:block;height:auto;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.12);background:#FAF6EE}
 figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 figcaption b{color:var(--ink)}
 figcaption button{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:13px;font-weight:600}
@@ -2726,7 +2726,7 @@ const LOGO_PATHS='<path fill="#000" d="M669.08,665.45c-1.77,4.61-5.32,6.74-10.28
 const BANK=[['padel','Padel'],['tennis','Tennis'],['golf','Golf'],['foot','Football'],['rugby','Rugby'],['basket','Basket'],['petanque','Pétanque'],['velo','Vélo'],['running','Running'],['ski','Ski'],['voile','Voile'],['afterwork','Afterwork'],['dejeuner','Déjeuner'],['trophee','Trophée'],['chrono','Coup d\'envoi']];
 
 /* ---------- Données de marque ---------- */
-let CREAM='#F3ECE0', INK='#141414', GREY='#8A857C', SOFT='#DDD3C3';
+let CREAM='#FAF6EE', INK='#141414', GREY='#8A857C', SOFT='#E8E1D4';
 const BASE={CREAM,INK,GREY,SOFT};
 const GROUPS=[
   {id:'aix-rotonde',name:'Aix Rotonde',c:'#1B6170'},
@@ -2854,8 +2854,8 @@ const RESEAU={
   kak:{n:[[.97,.03,60,'f'],[.80,.06,16,'r'],[.90,.12,50,'a'],[.72,.17,24,'r'],[.93,.24,16,'ra'],[.12,.60,16,'r'],[.05,.66,40,'f'],[.16,.73,22,'ra'],[.09,.80,14,'r'],[.03,.86,60,'f'],[.86,.66,14,'r'],[.95,.72,34,'a']],e:[[0,1,'d'],[0,2,'s'],[1,3,'d'],[2,3,'d'],[2,4,'d'],[5,6,'d'],[6,7,'s'],[7,8,'d'],[8,9,'d'],[10,11,'d'],[7,10,'d']]},
   story:{n:[[.965,.1,40,'f'],[.815,.125,12,'r'],[.915,.165,36,'a'],[.80,.23,19,'r'],[.94,.29,12,'ra'],[.12,.62,12,'r'],[.06,.70,27,'f'],[.13,.77,16,'ra'],[.04,.86,44,'f']],e:[[0,1,'d'],[0,2,'s'],[1,3,'d'],[2,3,'d'],[2,4,'d'],[5,6,'d'],[6,7,'d'],[7,8,'d'],[3,[.70,.27],'d'],[4,[.78,.33],'d']]}
 };
-const dAcc=d=>d.multi?'#F3ECE0':d.acc;
-function reseau(c,f,d,dark,lite){const ACC=dark?dAcc(d):d.acc;if(f.id==='kak2')f={...f,id:'kak'};const FG=dark?'#F3ECE0':INK,BG=dark?INK:CREAM;const R0=RESEAU[f.id];if(!R0)return;const u=f.W/1080;const P=a=>Array.isArray(a)?[a[0]*f.W,a[1]*f.H]:[R0.n[a][0]*f.W,R0.n[a][1]*f.H];
+const dAcc=d=>d.multi?'#FAF6EE':d.acc;
+function reseau(c,f,d,dark,lite){const ACC=dark?dAcc(d):d.acc;if(f.id==='kak2')f={...f,id:'kak'};const FG=dark?'#FAF6EE':INK,BG=dark?INK:CREAM;const R0=RESEAU[f.id];if(!R0)return;const u=f.W/1080;const P=a=>Array.isArray(a)?[a[0]*f.W,a[1]*f.H]:[R0.n[a][0]*f.W,R0.n[a][1]*f.H];
   const skip=i=>{if(!lite)return false;const [x,y]=R0.n[i];return (y>.9&&x>.08)||(y>.3&&y<.9&&x>.15&&x<.85)};c.save();R0.e.forEach(([a,b,t])=>{if(lite&&(Array.isArray(b)||skip(a)||skip(b)))return;const [x1,y1]=P(a),[x2,y2]=P(b);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineWidth=2.2*u;c.strokeStyle=t==='s'?FG:dark?'#8A857C':'#6E6A63';c.setLineDash(t==='s'?[]:[5*u,7*u]);c.stroke()});c.restore();
   R0.n.forEach(([x,y,r,t],i)=>{if(skip(i))return;const X=x*f.W,Y=y*f.H,rr=r*u;c.beginPath();c.arc(X,Y,rr,0,7);
     if(t==='f'||t==='a'){c.fillStyle=t==='a'?ACC:FG;c.fill()}else{c.fillStyle=BG;c.fill();c.lineWidth=Math.max(2.5*u,rr*.26);c.strokeStyle=t==='ra'?ACC:FG;c.stroke()}});
@@ -3237,11 +3237,11 @@ function drawGrain(c,f){if(!S.grain)return;if(!NOISE){NOISE=document.createEleme
   const sc=Math.max(1,f.W/1080);c.save();c.globalCompositeOperation='overlay';c.globalAlpha=.16;const pt=c.createPattern(NOISE,'repeat');pt.setTransform&&pt.setTransform(new DOMMatrix().scale(sc));c.fillStyle=pt;c.fillRect(0,0,f.W,f.H);c.restore()}
 const onCol=col=>{if(typeof col!=='string'||col[0]!=='#')return '#fff';const [r,g,b]=hex(col);return (.299*r+.587*g+.114*b)>170?'#141414':'#fff'};
 const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
-function toneLUT(){const acc=hex(data().g.c),ink=hex('#141414'),cr=hex('#F3ECE0');const L=[];for(let i=0;i<256;i++){const t=i/255;let a,b,q;if(t<.55){a=ink;b=acc;q=t/.55}else{a=acc;b=cr;q=(t-.55)/.45}L.push(a.map((v,j)=>Math.round(v+(b[j]-v)*q)))}return L}
+function toneLUT(){const acc=hex(data().g.c),ink=hex('#141414'),cr=hex('#FAF6EE');const L=[];for(let i=0;i<256;i++){const t=i/255;let a,b,q;if(t<.55){a=ink;b=acc;q=t/.55}else{a=acc;b=cr;q=(t-.55)/.45}L.push(a.map((v,j)=>Math.round(v+(b[j]-v)*q)))}return L}
 const BG_AUTO={complet:'noir',places:'noir',bravo:'couleur',lancement:'couleur',recrute:'noir',merci:'noir',sresult:'noir',fondateurs:'couleur',metier:'couleur',reco:'noir'};
 function bgOf(vid){return S.bg[vid]||BG_AUTO[vid]||'creme'}
-function setTheme(th,d){if(th==='noir'){INK='#F3ECE0';CREAM='#141414';GREY='#A8A296';SOFT='#3A3733';if(d.multi)d.acc='#F3ECE0'}
-  else if(th==='couleur'){CREAM=d.multi?'#141414':d.acc;INK='#FFFFFF';GREY='rgba(255,255,255,.78)';SOFT='rgba(255,255,255,.22)';d.acc=d.multi?'#F3ECE0':'#141414'}}
+function setTheme(th,d){if(th==='noir'){INK='#FAF6EE';CREAM='#141414';GREY='#A8A296';SOFT='#3A3733';if(d.multi)d.acc='#FAF6EE'}
+  else if(th==='couleur'){CREAM=d.multi?'#141414':d.acc;INK='#FFFFFF';GREY='rgba(255,255,255,.78)';SOFT='rgba(255,255,255,.22)';d.acc=d.multi?'#FAF6EE':'#141414'}}
 function resetTheme(){({CREAM,INK,GREY,SOFT}=BASE)}
 function speedTrail(c,im,w,h){c.save();[[.10,.30],[.20,.16],[.32,.07]].forEach(([dx,a])=>{c.globalAlpha=a*c.globalAlpha/Math.max(.01,c.globalAlpha);c.filter='blur('+Math.round(w*.012)+'px)';c.drawImage(im,-w/2-w*dx,-h/2,w,h)});c.restore()}
 function drawIllu(c,f){
