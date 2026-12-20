@@ -3741,25 +3741,29 @@ function vidIdx(vid){if(S.need!=='retour')return -1;const i=vid==='couv'?0:/^p\d
 let RECORDING=false;
 setInterval(()=>{if(RECORDING)return;const i=vidIdx(S.tab);PS.forEach((v,j)=>{if(isVid(v)&&j!==i&&!v.paused)v.pause()});if(i<0)return;const v=PS[i];if(v.paused)v.play().catch(()=>{});draw()},90);
 let AC=null;
-async function recVideo(vid,fid){
-  if(RECORDING){toast('Un enregistrement est déjà en cours');return}
-  const v=PS[vidIdx(vid)];if(!v)return;
-  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Ce navigateur ne sait pas enregistrer de vidéo : essayez Chrome ou Safari');return}
-  const types=['video/mp4;codecs="avc1.640028,mp4a.40.2"','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
+/* Enregistre la vidéo habillée dans un ou plusieurs formats, en une seule lecture. */
+async function recBlobs(vid,fids){
+  if(RECORDING){toast('Un enregistrement est déjà en cours');return null}
+  const v=PS[vidIdx(vid)];if(!v)return null;
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Ce navigateur ne sait pas enregistrer de vidéo : essayez Chrome ou Safari');return null}
+  const types=['video/mp4;codecs="avc1.640028,mp4a.40.2"','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'];
   const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';const ext=/mp4/.test(mime)?'mp4':'webm';
-  RECORDING=true;const c=document.createElement('canvas');render(c,vid,fid);
-  const stream=c.captureStream(30);
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')await AC.resume();if(!v._dst){v._src=AC.createMediaElementSource(v);v._dst=AC.createMediaStreamDestination();v._src.connect(v._dst)}v._dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
-  const chunks=[];const rec=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:8e6});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  const done=new Promise(r=>rec.onstop=r);
+  RECORDING=true;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')await AC.resume();if(!v._src)v._src=AC.createMediaElementSource(v)}catch(e){}
+  const R=fids.map(fid=>{const c=document.createElement('canvas');render(c,vid,fid);const st=c.captureStream(30);
+    try{if(v._src){const dst=AC.createMediaStreamDestination();v._src.connect(dst);dst.stream.getAudioTracks().forEach(t=>st.addTrack(t))}}catch(e){}
+    const chunks=[];const rec=new MediaRecorder(st,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:8e6});rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    return {fid,c,rec,chunks,done:new Promise(r=>rec.onstop=r)}});
   v.pause();v.loop=false;v.muted=false;await new Promise(r=>{v.onseeked=()=>{v.onseeked=null;r()};v.currentTime=0});
   const dur=Math.min(60,v.duration||60),t=$('toast');t.classList.add('on');
-  rec.start(250);await v.play().catch(()=>{});
-  await new Promise(r=>{const step=()=>{render(c,vid,fid);t.textContent=`Enregistrement de la vidéo : ${Math.min(100,Math.round(v.currentTime/dur*100))} %`;if(v.ended||v.currentTime>=dur){r();return}requestAnimationFrame(step)};requestAnimationFrame(step)});
-  v.pause();rec.stop();await done;v.muted=true;v.loop=true;RECORDING=false;t.classList.remove('on');
-  const name=fname(vid,fid).replace(/\.png$/,'.'+ext);give(name,new Blob(chunks,{type:mime||'video/webm'}));
+  R.forEach(o=>o.rec.start(250));await v.play().catch(()=>{});
+  await new Promise(r=>{const step=()=>{R.forEach(o=>render(o.c,vid,o.fid));t.textContent=`Enregistrement de la vidéo${fids.length>1?' ('+fids.length+' formats)':''} : ${Math.min(100,Math.round(v.currentTime/dur*100))} %`;if(v.ended||v.currentTime>=dur){r();return}requestAnimationFrame(step)};requestAnimationFrame(step)});
+  v.pause();R.forEach(o=>o.rec.stop());await Promise.all(R.map(o=>o.done));v.muted=true;v.loop=true;RECORDING=false;t.classList.remove('on');try{v._src&&v._src.disconnect()}catch(e){}
   if(ext==='webm')setTimeout(()=>toast('Vidéo enregistrée en WebM : pour Instagram, utilisez Chrome récent ou Safari (MP4)'),2700);
+  return R.map(o=>({fid:o.fid,ext,blob:new Blob(o.chunks,{type:mime||'video/webm'})}));
 }
+async function recVideo(vid,fid){const r=await recBlobs(vid,[fid]);if(r)give(fname(vid,fid).replace(/\.png$/,'.'+r[0].ext),r[0].blob)}
+
 
 const SOON=[];
 $('needs').addEventListener('change',e=>{S.need=e.target.value;S.tab=need().vis[0].id;save();ui()});
@@ -3900,7 +3904,9 @@ const vcfText=()=>vcard(data(),PAs?toCanvas(PAs,400).toDataURL('image/jpeg',.82)
 async function zip(list,name){
   if(!window.JSZip){toast('Module zip indisponible');return}
   const z=new JSZip();const c=document.createElement('canvas');
-  for(const [vid,fid] of list){if(fid==='sig'){z.file(packName('signature.html'),sigDoc(data()));continue}if(fid==='vcf'){z.file(packName('contact.vcf'),vcfText());continue}render(c,vid,fid);z.file(fname(vid,fid),await blobOf(c));}
+  const vids={};for(const [vid,fid] of list)if(vidIdx(vid)>=0)(vids[vid]=vids[vid]||[]).push(fid);
+  for(const vid in vids){const r=await recBlobs(vid,vids[vid]);if(!r)return;r.forEach(o=>z.file(fname(vid,o.fid).replace(/\.png$/,'.'+o.ext),o.blob))}
+  for(const [vid,fid] of list){if(vids[vid])continue;if(fid==='sig'){z.file(packName('signature.html'),sigDoc(data()));continue}if(fid==='vcf'){z.file(packName('contact.vcf'),vcfText());continue}render(c,vid,fid);z.file(fname(vid,fid),await blobOf(c));}
   give(name,await z.generateAsync({type:'blob'}));
 }
 $('dl-tab').addEventListener('click',()=>{const v=VISUALS.find(x=>x.id===S.tab);zip(v.fmts.map(f=>[v.id,f]),`awa-${slug(data().g.name)}-${v.id}.zip`)});
