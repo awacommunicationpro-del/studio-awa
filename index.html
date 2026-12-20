@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Studio de création de visuels pour les groupes locaux d'un réseau d'affaires par le sport. On choisit son groupe et un besoin, on remplit une seule fiche, et l'outil génère toutes les déclinaisons (post, carré, story, affiche A4) prêtes à télécharger en PNG. Style affiche de match noir et crème, grosse typo condensée, mot manuscrit, couleur d'accent par groupe. Générateur de templates, mini Figma ou Canva à variables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Manrope:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Yellowtail&family=Manrope:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FAF6EE,#151413);--panel:light-dark(#FBF8F2,#1E1D1B);--ink:light-dark(#141414,#FAF6EE);--mute:light-dark(#6E685E,#A39C90);--line:light-dark(#DCD3C4,#34322E);--acc:#1B6170;--acc-ink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -2903,7 +2903,7 @@ function kakMsg(c,u,cx,d,scr,tit,vals){const W='#FFFFFF';
   const H=[];if(scr)H.push(['s',150]);let r=null;if(tit){c._maxW=700*u;r=fitLines(c,UP(tit),400,140*u,F.anton,3,50*u);H.push(['t',r.lines.length*r.s/u*1.1])}
   if(vals.length)H.push(['v',90]);H.push(['f',30]);
   let y=1000-H.reduce((a,x)=>a+x[1],0)/2;
-  H.forEach(([k,h])=>{if(k==='s'){fitFont(c,scr,700*u,104*u,30*u,700,F.script);c.fillStyle=W;c.textAlign='center';c.fillText(scr,cx,(y+100)*u)}
+  H.forEach(([k,h])=>{if(k==='s'){fitFont(c,scr,700*u,104*u,30*u,SW,F.script);c.fillStyle=W;c.textAlign='center';c.fillText(scr,cx,(y+100)*u)}
     if(k==='t'){font(c,400,r.s,F.anton);c.fillStyle=W;c.textAlign='center';r.lines.forEach((l,i)=>c.fillText(l,cx,(y*u)+(i*1.1+.86)*r.s))}
     if(k==='v'){let z=22*u;const sep=34*u;const meas=()=>{font(c,800,z,F.sans);return vals.reduce((a,t)=>a+spacedW(c,UP(t),z*.3),0)+sep*(vals.length-1)};let tot=meas();while(tot>700*u&&z>8)z-=1,tot=meas();let x=cx-tot/2;
       vals.forEach((t,i)=>{c.fillStyle=W;spaced(c,UP(t),x,(y+60)*u,z*.3,'left');x+=spacedW(c,UP(t),z*.3);if(i<vals.length-1){c.beginPath();c.arc(x+sep/2,(y+60)*u-z*.36,5*u,0,7);c.fillStyle=dAcc(d);c.fill();x+=sep}})}
@@ -2913,7 +2913,7 @@ function kakMsg(c,u,cx,d,scr,tit,vals){const W='#FFFFFF';
 PACK_T.kakemono=(d,f)=>({full(c,f,d){const {u,cx}=kakFrame(c,f,d);kakMsg(c,u,cx,d,d.kscript,d.ktitre,split3(d.kvals))}});
 PACK_T.linkedin=(d,f)=>({full(c,f,d){const u=f.W/1584,W='#FFFFFF';c.fillStyle=INK;c.fillRect(0,0,f.W,f.H);reseau(c,f,d,true);
   const cx=1010*u;logoAt(c,W,cx-90*u,(d.multi?80:58)*u,180*u);if(!d.multi)pillAt(c,d.g.name,cx,150*u,15*u,d.acc);
-  fitFont(c,'Nous connectons',620*u,62*u,20*u,700,F.script);c.fillStyle=W;c.textAlign='center';c.fillText('Nous connectons',cx,262*u);
+  fitFont(c,'Nous connectons',620*u,62*u,20*u,SW,F.script);c.fillStyle=W;c.textAlign='center';c.fillText('Nous connectons',cx,262*u);
   fitFont(c,'LES ENTREPRISES PAR LE SPORT',640*u,56*u,20*u,400,F.anton);c.fillText('LES ENTREPRISES PAR LE SPORT',cx,322*u);
   c.fillStyle=dAcc(d);c.fillRect(0,f.H-10*u,f.W,10*u);
 }});
@@ -3078,7 +3078,8 @@ const split3=t=>(t||'').split(/[,;·\/]|\s-\s/).map(x=>x.trim()).filter(Boolean)
 const UP=s=>(s||'').toLocaleUpperCase('fr-FR');
 
 /* ---------- Primitives de dessin ---------- */
-const F={anton:'Anton, Impact, sans-serif',script:'Caveat, cursive',sans:'"Plus Jakarta Sans", sans-serif',base:'Manrope, sans-serif'};
+const SW=400;
+const F={anton:'Anton, Impact, sans-serif',script:'Yellowtail, cursive',sans:'"Plus Jakarta Sans", sans-serif',base:'Manrope, sans-serif'};
 function font(c,w,px,fam){c.font=`${w} ${px}px ${fam}`}
 function spaced(c,text,cx,y,sp,align='center'){
   const ch=[...text];const ws=ch.map(x=>c.measureText(x).width);
@@ -3115,7 +3116,7 @@ function contain(c,im,x,y,w,h){
    Chaque rangée : {h, w?, draw(c, cx, y, k, maxW)} en unités de référence (largeur 1080). */
 const R={
   gap:h=>({h,draw(){}}),
-  script:(t,px)=>({h:px*0.95,draw(c,cx,y,k,maxW){let z=px*k;font(c,700,z,F.script);while(c.measureText(t).width>maxW&&z>20){z-=2;font(c,700,z,F.script)}c.fillStyle=INK;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(t,cx,y+px*.72*k)}}),
+  script:(t,px)=>({h:px*0.95,draw(c,cx,y,k,maxW){let z=px*k;font(c,SW,z,F.script);while(c.measureText(t).width>maxW&&z>20){z-=2;font(c,SW,z,F.script)}c.fillStyle=INK;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(t,cx,y+px*.72*k)}}),
   caps:(t,px,sp=0.32,col=INK,w=700)=>({h:px*1.25,draw(c,cx,y,k,maxW){let z=px*k;font(c,w,z,F.sans);while(spacedW(c,UP(t),z*sp)>maxW&&z>10){z-=1;font(c,w,z,F.sans)}c.fillStyle=col;c.textBaseline='alphabetic';spaced(c,UP(t),cx,y+px*.98*k,z*sp)}}),
   big:(t,px,col=INK)=>({h:px*0.9,draw(c,cx,y,k,maxW){if(S.score&&/^(J-)?\d{1,3}$/i.test(String(t).trim()))return scoreTiles(c,String(t).trim(),cx,y,px*.9*k,maxW,col);let s=px*k;font(c,400,s,F.anton);while(c.measureText(UP(t)).width>maxW&&s>20){s-=4;font(c,400,s,F.anton)}c.fillStyle=col;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(UP(t),cx,y+px*.86*k-(px*k-s)*.43)}}),
   title:(t,px,max=2,col=INK)=>{
@@ -3330,7 +3331,7 @@ function para(t,px,{w:fw=900,weight=500,fam=F.sans,col=INK,max=4,lh=1.32,align='
       const x=align==='left'?cx-this.W*z/2:cx;lines.forEach((l,i)=>c.fillText(l,x,y+(i*lh+.95)*pf*z))}};
 }
 /* Maxime manuscrite avec un grand guillemet de la couleur du groupe. */
-function maxime(d,t,px,w){if(!t)return null;const p=para(t,px,{w,weight:700,fam:F.script,max:4,lh:1.02});const q=px*1.1;
+function maxime(d,t,px,w){if(!t)return null;const p=para(t,px,{w,weight:SW,fam:F.script,max:4,lh:1.02});const q=px*1.1;
   return{h:0,fit(ww){p.fit(ww);this.h=p.h+q*.55},draw(c,cx,y,k,maxW){font(c,400,q*k,F.anton);c.fillStyle=d.acc;c.textAlign='center';c.textBaseline='alphabetic';c.fillText('«',cx,y+q*.75*k);p.draw(c,cx,y+q*.55*k,k,maxW)}};
 }
 /* Passions : pastilles arrondies au trait, sur une ou plusieurs lignes. */
@@ -3457,7 +3458,7 @@ function cover(c,f,d){
   if(meta){font(c,700,26*u,F.sans);c.fillStyle='rgba(255,255,255,.85)';c.textAlign='center';spaced(c,UP(meta),W/2,y,5*u);y-=50*u}
   c.fillStyle='#fff';font(c,400,q.s,F.anton);c.textAlign='center';
   for(let k=q.lines.length-1;k>=0;k--){c.fillText(q.lines[k],W/2,y);y-=lh}
-  const sb=y+lh-q.s*.86-34*u;font(c,700,96*u,F.script);c.fillStyle='#fff';c.fillText('Retour sur',W/2,sb);
+  const sb=y+lh-q.s*.86-34*u;font(c,SW,96*u,F.script);c.fillStyle='#fff';c.fillText('Retour sur',W/2,sb);
   const py=sb-72*u-34*u-50*u;
   if(d.multi){const lg=logoImg('#FFFFFF'),gh=96*u,gw=gh*2.4;if(lg.complete&&lg.naturalWidth)c.drawImage(lg,W/2-gw/2,py+50*u-gh,gw,gh)}else{groupPill(c,d,W/2,py,u,'center',25);
   const lg=logoImg('#FFFFFF'),gh=58*u,gw=gh*2.4;if(lg.complete&&lg.naturalWidth)c.drawImage(lg,W/2-gw/2,py-24*u-gh,gw,gh)}
@@ -3548,7 +3549,7 @@ const T={
   portrait(d,f){
     const info=d.site||d.job;const st=f.id==='story';
     const lab=(t)=>R.caps(t,st?24:19,.32,d.acc,800);
-    const about=(w,px,vp=22,tp=24)=>[on(d.maxime,lab('Sa maxime')),on(d.maxime,para(d.maxime,px,{w,weight:700,fam:F.script,max:4,lh:1.05})),
+    const about=(w,px,vp=22,tp=24)=>[on(d.maxime,lab('Sa maxime')),on(d.maxime,para(d.maxime,px,{w,weight:SW,fam:F.script,max:4,lh:1.05})),
       on(d.pass.length,rule(d)),on(d.pass.length,lab('Ses passions')),values(d,d.pass,vp,w),
       on(d.anecdote,rule(d)),on(d.anecdote,lab('Le saviez-vous ?')),on(d.anecdote,para(d.anecdote,tp,{w,max:3}))].filter(Boolean);
     const head=(px,big)=>[R.script('Rencontre avec',px),on(d.full,R.title(d.full,big,2)),on(d.job,R.text(d.job,26,600)),on(d.depuis,R.caps('Membre depuis '+d.depuis,18,.3,GREY,700))].filter(Boolean);
@@ -3683,7 +3684,7 @@ const T={
   },
   stemoin(d,f){
     const info=d.sbas;const st=f.id==='story';const m=d.sAuth;
-    const q=px=>d.scit?[R.custom(110,0,(c,cx,y,k)=>{font(c,400,170*k,F.anton);c.fillStyle=INK;c.textAlign='center';c.textBaseline='alphabetic';c.fillText('«',cx,y+140*k)}),para(d.scit,px,{w:860,weight:700,fam:F.script,max:5,lh:1.05})]:[];
+    const q=px=>d.scit?[R.custom(110,0,(c,cx,y,k)=>{font(c,400,170*k,F.anton);c.fillStyle=INK;c.textAlign='center';c.textBaseline='alphabetic';c.fillText('«',cx,y+140*k)}),para(d.scit,px,{w:860,weight:SW,fam:F.script,max:5,lh:1.05})]:[];
     const sig=[rule({acc:INK}),on(m.n,R.caps(m.n,22,.25,INK,800)),on(m.e,R.text(m.e,22,500,GREY))].filter(Boolean);
     const cap0=R.caps('Business entre membres',22,.42,INK,800);
     if(f.wide)return{info,spec:{cols:[{rows:[rectPhoto(400,540,m.k)],x:300,w:440},{rows:[cap0,...q(54),...sig],x:790,w:470}],gap:16}};
@@ -3908,7 +3909,7 @@ $('dl-all').addEventListener('click',()=>zip(VISUALS.flatMap(v=>v.fmts.map(f=>[v
 /* ---------- Démarrage ---------- */
 if(S.illu==='custom')S.illu='none';ui();bankUI();outs();loadBank(S.illu);
 window.__awaImg=(o)=>{for(const k in o){if(k==='iback')S.iback=o[k];else $('f-'+k).value=o[k]}outs()};
-document.fonts&&Promise.all(['400 40px Anton','700 40px Caveat','600 20px "Plus Jakarta Sans"','800 20px "Plus Jakarta Sans"','500 20px Manrope'].map(s=>document.fonts.load(s))).then(draw,draw);
+document.fonts&&Promise.all(['400 40px Anton','400 40px Yellowtail','600 20px "Plus Jakarta Sans"','800 20px "Plus Jakarta Sans"','500 20px Manrope'].map(s=>document.fonts.load(s))).then(draw,draw);
 document.fonts&&document.fonts.ready.then(draw);
 window.__awa={render,NEEDS,setPhoto:(i,im)=>{PS[i]=im;makePhotos()},clearPhotos:()=>{PS.length=0;makePhotos()},get VISUALS(){return VISUALS},FMT,S,ui,setIllu:im=>{illuSrc=im;makeIllu()},setVenue:im=>{venue=toCanvas(im,900)}};
 }
