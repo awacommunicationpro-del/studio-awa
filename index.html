@@ -119,7 +119,7 @@ figure{flex:none}
 .note b{color:var(--ink)}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55%) minmax(0,45%)}section.out{order:-1;border-bottom:2px solid var(--ink);padding-top:12px}aside{border-right:0}.bar h2{font-size:26px}.f-post canvas,.f-carre canvas{width:min(42vw,300px)}.f-story canvas,.f-a4 canvas{width:min(34vw,220px)}header.top p{display:none}header.top{padding:8px 16px}.bar{margin-bottom:8px;gap:6px}.bar h2{display:none}.bar .btn{min-height:40px;padding:6px 12px}.tabs,.formats{flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px}.tabs button{flex:none}figure{flex:none}.note{display:none}main{grid-template-rows:minmax(0,62%) minmax(0,38%)}.bar{flex-wrap:nowrap}.bar .btn{min-height:36px;padding:5px 10px;font-size:13px;white-space:nowrap}.mob{display:inline-flex!important}.style:not(.open){display:none}.style{margin:0 0 10px}.tabs button{min-height:36px;padding:5px 12px;font-size:13px}.formats{gap:12px}.lg{display:none}.sm{display:inline!important}.f-post canvas,.f-carre canvas{width:min(62vw,340px)}.f-story canvas,.f-a4 canvas{width:min(46vw,260px)}}
 .mob{display:none}.sm{display:none}
-.top .reset{margin-left:auto;min-height:36px;padding:6px 14px;font-size:13px}
+.top .reset{margin-left:auto;min-height:36px;padding:6px 14px;font-size:13px}.top .reset+.reset{margin-left:8px}
 .dlfmt{width:auto;flex:none;margin:0;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);color:var(--ink);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 @media(max-width:900px){.dlfmt{min-height:36px;font-size:13px;padding:4px 8px;max-width:128px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -131,6 +131,7 @@ figure{flex:none}
   <svg viewBox="610 394 700 291.7" aria-label="AWA"><path  d="M669.08,665.45c-1.77,4.61-5.32,6.74-10.28,6.74-1.06,0-2.48,0-7.8-.36a137.41,137.41,0,0,0-15.59-.71c-5.32,0-8.17-3.19-8.17-7.09a10.92,10.92,0,0,1,1.07-4.61l106-238.61c2.13-5.32,5.67-7.45,11.35-7.45h9.93c5.32,0,9.21,2.13,11.34,7.45l105.3,238.61a10.77,10.77,0,0,1,1.07,4.61c0,3.9-2.84,6.74-8.52,6.74-2.83,0-13.11.35-18.78,1.06-5.32.71-11.7,0-14.54-6.74l-24.11-56.37H693.19Zm38.29-91.12h85.45l-42.54-98.21Z"/><path  d="M1024.55,409a94.81,94.81,0,0,0,17,1.07c5.32,0,8.51,2.48,8.51,6.38a9.66,9.66,0,0,1-1.42,5L940.52,660c-2.13,5-6,7.09-11.35,7.09H918.9c-5.32,0-9.23-2.12-11.35-7.09L798.7,421.42a14,14,0,0,1-1.07-5c0-3.9,2.85-6.38,8.16-6.74,8.16-.35,16-1.07,23.41-1.77,5.66-.71,9.57,1.42,11.69,6.74l83,189.68,83-189.33c3.9-8.86,10.27-7.09,17.72-6"/><path  d="M1097.58,410.5a94.7,94.7,0,0,0,17,1.07c5.32,0,8.52,2.48,8.52,6.38a9.67,9.67,0,0,1-1.42,5L1013.55,661.54c-2.13,5-6,7.09-11.35,7.09H991.91c-5.3,0-9.21-2.13-11.34-7.09L871.72,422.92a13.91,13.91,0,0,1-1.05-5c0-3.9,2.83-6.38,8.15-6.73,8.15-.36,15.95-1.07,23.4-1.78,5.67-.71,9.56,1.42,11.7,6.74l83,189.69,83-189.33c3.9-8.87,10.29-7.1,17.73-6"/><path  d="M1088.53,665.45c-1.77,4.61-5.32,6.74-10.27,6.74-1.07,0-2.49,0-7.81-.36a137.41,137.41,0,0,0-15.59-.71c-5.32,0-8.17-3.19-8.17-7.09a10.92,10.92,0,0,1,1.07-4.61l106-238.61c2.13-5.32,5.67-7.45,11.35-7.45h9.93c5.32,0,9.21,2.13,11.35,7.45l105.29,238.61a10.77,10.77,0,0,1,1.07,4.61c0,3.9-2.84,6.74-8.51,6.74-2.84,0-13.12.35-18.79,1.06-5.32.71-11.7,0-14.54-6.74l-24.11-56.37H1112.64Zm38.29-91.12h85.45l-42.54-98.21Z"/></svg>
   <h1>Studio</h1>
   <p>Choisissez votre groupe et votre besoin, remplissez la fiche une seule fois : tous les visuels et tous les formats se mettent à jour.</p>
+  <button type="button" class="btn ghost reset" id="reset-need" title="Remet les textes de ce besoin à leurs valeurs d'exemple">Vider ce besoin</button>
   <button type="button" class="btn ghost reset" id="reset-all" title="Efface la fiche, les photos et les vidéos gardées dans ce navigateur">Tout effacer</button>
 </header>
 <main>
@@ -4739,8 +4740,10 @@ const NOTES={
 const FIELDS=['rcville','rctitre','rcmis','rcprof','rcinfo','lnville','lnnom','lndate','lnlieu','lnplaces','lninfo','mmet','mnb','mtxt','minfo','qqui','qent','qcible','qpq','qinfo','sigmode','anom','arole','atel','amail','alin','aphurl','sigtag','siglink','sigtxt','kscript','ktitre','kvals','k2script','k2titre','k2vals','cfmt','ctit','cint','cdate','clieu','ch1','cl1','ch2','cl2','ch3','cl3','cprix','cplab','clien','otype','otit','odate','olieu','oint','oinc','oprix','oplab','olien','pmois','pinfo','fn','fe','fexp','fdet','sacc','s1n','s1e','s2n','s2e','snum','slab','shist','scit','sauth','sbas','prenom','nom','metier','societe','depuis','maxime','passions','anecdote','histoire','devise','valeurs','fs1','fl1','fs2','fl2','fs3','fl3','site','type','titre','date','heure','lieu','adresse','ville','insc','acces','st1','sl1','st2','sl2','st3','sl3','merci','next','isize','ix','iy','irot','iop'];
 let S={group:'aix-rotonde',need:'event',tab:'annonce',illu:'padel',iback:false,bg:{},score:false,ghost:true,grain:false,tone:'bw',speed:false};
 let illuSrc=null,illu=null,venue=null; // image d'illustration (source, rendu) et logo du lieu
-var saved_pmois=false;try{const s=JSON.parse(localStorage.getItem('awa-studio')||'null');if(s&&s.f&&s.f.pmois)saved_pmois=true;if(s){S={...S,...s.S};FIELDS.forEach(k=>{if(s.f&&s.f[k]!=null)$('f-'+k).value=s.f[k]})}}catch(e){}
-function save(){try{const f={};FIELDS.forEach(k=>f[k]=$('f-'+k).value);localStorage.setItem('awa-studio',JSON.stringify({S:{...S,illu:S.illu==='custom'?'none':S.illu},f}))}catch(e){}}
+const DEF={};FIELDS.forEach(k=>DEF[k]=$('f-'+k).value);var FN={};
+function loadF(n){const o=FN[n]||{};FIELDS.forEach(k=>{$('f-'+k).value=o[k]!=null?o[k]:DEF[k]})}
+var saved_pmois=false;try{const s=JSON.parse(localStorage.getItem('awa-studio')||'null');if(s){S={...S,...s.S};if(s.fn)FN=s.fn;else if(s.f)FN[S.need]=s.f;if(Object.values(FN).some(o=>o&&o.pmois))saved_pmois=true;loadF(S.need)}}catch(e){}
+function save(){try{const f={};FIELDS.forEach(k=>f[k]=$('f-'+k).value);FN[S.need]=f;localStorage.setItem('awa-studio',JSON.stringify({S:{...S,illu:S.illu==='custom'?'none':S.illu},fn:FN}))}catch(e){}}
 
 /* ---------- Logo ---------- */
 const logos={};
@@ -5757,7 +5760,7 @@ async function recVideo(vid,fid){const r=await videoBlobs(vid,[fid]);if(r)give(f
 
 
 const SOON=[];
-$('needs').addEventListener('change',e=>{const wasR=S.need==='retour';S.need=e.target.value;if(S.tone==='duo'&&wasR!==(S.need==='retour'))reTone();S.tab=need().vis[0].id;save();ui()});
+$('needs').addEventListener('change',e=>{const wasR=S.need==='retour';save();S.need=e.target.value;loadF(S.need);if(typeof outs==='function')outs();if(typeof featUI==='function')featUI(true);if(S.tone==='duo'&&wasR!==(S.need==='retour'))reTone();S.tab=need().vis[0].id;save();ui()});
 $('groups').addEventListener('change',e=>{S.group=e.target.value;save();if(S.tone==='duo')reTone();ui()});
 function styleUI(){const v=S.tab;const cur=S.bg[v]||'auto';document.querySelectorAll('#style [data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===cur));
   const fx=!['pack','video'].includes(S.need);$('style').hidden=!fx;$('style').querySelector('.opts').style.display=S.need==='retour'?'none':'';
@@ -5823,7 +5826,7 @@ $('f-fm').addEventListener('change',e=>{const m=MEMBRES.find(x=>mLabel(x)===e.ta
 });
 $('crop').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;S.sc=b.dataset.sc;cropUI()});
 {const now=new Date(),t=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>15?1:0),1);const ym=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');const sel=$('f-pmois');
- if(!saved_pmois&&[...sel.options].some(o=>o.value===ym))sel.value=ym;featUI(true)}
+ if([...sel.options].some(o=>o.value===ym)){DEF.pmois=ym;if(!saved_pmois)sel.value=ym}featUI(true)}
 $('f-pmois').addEventListener('change',()=>{featUI(false);queue()});
 $('f-pfeat').addEventListener('change',()=>queue());
 function photosUI(){$('photos').innerHTML=TH.map((t,i)=>`<div class="ph"><button type="button" class="pick" data-p="${i}" aria-label="Photo ${i+1}${i?', mettre en premier':', principale'}" style="background-image:url(${t})"></button><b>${i+1}${isVid(PS[i])?' ▶':''}</b><button type="button" class="rm" data-rm="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join('');$('f-photos').disabled=PS.length>=10}
@@ -5929,6 +5932,7 @@ async function restoreMedia(){let m=null;try{m=await idbDo('readonly',st=>st.get
     const c=JSON.parse(localStorage.getItem('awa-studio-cr')||'null');if(c){(c.a||[]).forEach((r,i)=>{if(r&&i<PS.length)CR[i]={...r}});Object.entries(c.n||{}).forEach(([k,r])=>{CR[k]={...r}})}
     if(typeof cropUI==='function')cropUI();draw();
   }catch(e){}finally{MSIG='';RESTORING=false}}
+$('reset-need').addEventListener('click',()=>{if(!confirm('Vider ce besoin ? Ses textes reviennent aux exemples ; les autres besoins ne changent pas.'))return;delete FN[S.need];loadF(S.need);if(typeof outs==='function')outs();if(typeof featUI==='function')featUI(true);save();ui()});
 $('reset-all').addEventListener('click',async()=>{if(!confirm('Tout effacer ? La fiche, les photos et les vidéos importées seront retirées de ce navigateur.'))return;
   try{localStorage.removeItem('awa-studio');localStorage.removeItem('awa-studio-cr');await idbDo('readwrite',st=>st.clear())}catch(e){}location.reload()});
 
