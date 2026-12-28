@@ -259,7 +259,7 @@ figure{flex:none}
     <p class="hint">La carte, la signature, la fiche contact et le kakémono reprennent la même fiche et la couleur du groupe choisi.</p>
     </div>
     <div data-need="recru" hidden>
-    <p class="hint">Visuels multigroupe : ils sortent toujours en noir et crème.</p>
+    <p class="hint">Choisissez « AWA – Tous les groupes » pour une version noir et crème sous le logo AWA seul, ou un groupe pour ses couleurs.</p>
     <label for="f-rcville">Ville ou secteur du futur groupe</label><input id="f-rcville" value="Marseille">
     <label for="f-rctitre">Le poste</label><input id="f-rctitre" value="Capitaine">
     <label for="f-rcmis">Les missions (séparées par des virgules)</label><input id="f-rcmis" value="Animer, Fédérer, Développer">
@@ -267,7 +267,7 @@ figure{flex:none}
     <label for="f-rcinfo">Ligne du bas</label><input id="f-rcinfo" value="Candidatures : www.awacommunication.fr/recrutement">
     </div>
     <div data-need="lance" hidden>
-    <p class="hint">Visuels multigroupe : ils sortent toujours en noir et crème.</p>
+    <p class="hint">Choisissez « AWA – Tous les groupes » pour une version noir et crème sous le logo AWA seul, ou un groupe pour ses couleurs.</p>
     <div class="row">
       <div><label for="f-lnville">Ville</label><input id="f-lnville" value="Salon-de-Provence"></div>
       <div><label for="f-lnnom">Nom du groupe</label><input id="f-lnnom" value="AWA Salon"></div>
@@ -299,7 +299,7 @@ figure{flex:none}
     <p class="hint">Rien à remplir : choisissez le groupe en haut. Le calque reprend le logo AWA et le nom du groupe dans sa couleur. Téléchargez le PNG et posez-le en piste du dessus dans votre montage.</p>
     </div>
     <div data-need="success" hidden>
-    <p class="hint">Visuels multigroupe : ils sortent toujours en noir et crème, sous le logo AWA seul.</p>
+    <p class="hint">Choisissez « AWA – Tous les groupes » pour une version noir et crème sous le logo AWA seul, ou un groupe pour ses couleurs.</p>
     <h3 class="sub">Success story : le membre à féliciter</h3>
     <label for="f-fm">Choisir dans la liste (facultatif)</label><input id="f-fm" list="membres-list" placeholder="Tapez un nom ou une entreprise" autocomplete="off">
     <div class="row">
@@ -311,7 +311,7 @@ figure{flex:none}
     <label for="f-fdet">Le détail en une phrase</label><input id="f-fdet" value="Catégorie innovation, remis le 12 décembre devant 400 chefs d'entreprise.">
     </div>
     <div data-need="duo" hidden>
-    <p class="hint">Visuels multigroupe : ils sortent toujours en noir et crème, sous le logo AWA seul.</p>
+    <p class="hint">Choisissez « AWA – Tous les groupes » pour une version noir et crème sous le logo AWA seul, ou un groupe pour ses couleurs.</p>
     <h3 class="sub">L'aventure commune</h3>
     <label for="f-sacc">L'accroche</label><input id="f-sacc" value="Une partie de padel, trois chantiers signés">
     <h3 class="sub">Membre 1</h3>
@@ -4686,8 +4686,8 @@ NEEDS.push({id:'prog',name:'6. Programme sportif du mois',sub:'3 visuels',vis:[{
 NEEDS.push({id:'offre',name:'7. Offre avec tarif (sortie, voyage, activité)',sub:'2 visuels',vis:[{id:'offre',name:'L\'offre',fmts:['post','carre','story']},{id:'billet',name:'Le billet',fmts:['post','carre','story']}]});
 NEEDS.push({id:'capsule',name:'8. Capsule (petit-déj, afterwork, déjeuner)',sub:'1 visuel',vis:[{id:'capsule',name:'Capsule',fmts:['post','carre','story']}]});
 NEEDS.push({id:'pack',name:'9. Starter pack de l\'animateur',sub:'4 supports',vis:[{id:'carte',name:'Carte de visite',fmts:['cvr','cvv']},{id:'signature',name:'Signature e-mail',fmts:['sig'],html:'sig'},{id:'contact',name:'Fiche contact',fmts:['vcf'],html:'vcf'},{id:'kakemono',name:'Kakémono',fmts:['kak']},{id:'kakemono2',name:'Kakémono 2',fmts:['kak2']},{id:'linkedin',name:'Bannière LinkedIn',fmts:['lkd']}]});
-NEEDS.push({id:'recru',name:'10. Recrutement d\'animateur (multigroupe)',sub:'2 visuels',vis:[{id:'recrute',name:'On recrute',fmts:['post','carre','story']},{id:'rprofil',name:'Le profil',fmts:['post','carre','story']}]});
-NEEDS.push({id:'lance',name:'11. Lancement de groupe (multigroupe)',sub:'2 visuels',vis:[{id:'lancement',name:'Coup d\'envoi',fmts:['post','carre','story']},{id:'fondateurs',name:'Membres fondateurs',fmts:['post','carre','story']}]});
+NEEDS.push({id:'recru',name:'10. Recrutement d\'animateur',sub:'2 visuels',vis:[{id:'recrute',name:'On recrute',fmts:['post','carre','story']},{id:'rprofil',name:'Le profil',fmts:['post','carre','story']}]});
+NEEDS.push({id:'lance',name:'11. Lancement de groupe',sub:'2 visuels',vis:[{id:'lancement',name:'Coup d\'envoi',fmts:['post','carre','story']},{id:'fondateurs',name:'Membres fondateurs',fmts:['post','carre','story']}]});
 NEEDS.push({id:'metier',name:'12. Profession manquante',sub:'1 visuel',vis:[{id:'metier',name:'La pièce manquante',fmts:['post','carre','story']}]});
 NEEDS.push({id:'reco',name:'13. Demande de reco',sub:'1 visuel',vis:[{id:'reco',name:'Demande de reco',fmts:['post','carre','story']}]});
 NEEDS.push({id:'video',name:'14. Calque vidéo',sub:'3 formats',vis:[{id:'calque',name:'Calque vidéo',fmts:['vv','vh','vq']}]});
@@ -4720,14 +4720,14 @@ const NOTES={
   linkedin:'<b>Bannière LinkedIn.</b> L\'image de couverture du profil LinkedIn de l\'animateur (1584 × 396) : même univers que les kakémonos, message à droite pour laisser la place à la photo de profil en bas à gauche. Sur LinkedIn : Modifier le profil, icône crayon de la bannière, importer le PNG.',
   calque:'<b>Calque vidéo.</b> Un PNG transparent à poser par-dessus vos montages (CapCut, InShot, iMovie, Premiere) : le logo AWA blanc et le nom du groupe dans sa couleur, en bas. En vertical, il est placé au-dessus des boutons d\'Instagram et TikTok.',
   kakemono:'<b>Kakémono 85 × 200 cm.</b> Fond noir, AWA blanc discret, le réseau de points avec les touches de couleur du groupe, l\'accroche et le site sur la bande de couleur du groupe (au-dessus du pied). Fichier 100 dpi à taille réelle.',
-  recrute:'<b>On recrute.</b> Le poste en très grand, comme un brassard de capitaine, la ville du futur groupe et les trois missions. Multigroupe : noir et crème.',
+  recrute:'<b>On recrute.</b> Le poste en très grand, comme un brassard de capitaine, la ville du futur groupe et les trois missions.',
   rprofil:'<b>Le profil.</b> Les qualités recherchées, numérotées comme une feuille de match. À poster juste après « On recrute ».',
   lancement:'<b>Coup d\'envoi.</b> La ville en très grand sur le réseau de points : un nouveau groupe rejoint le réseau. Date et lieu de la soirée de lancement.',
   fondateurs:'<b>Membres fondateurs.</b> Le nombre de places en très grand, dessiné en points : on remplit le premier groupe de la ville.',
   metier:'<b>La pièce manquante.</b> Un point par membre du groupe, et un point vide de la couleur du groupe : la profession qui manque. Le nombre de points suit le nombre de membres.',
   reco:'<b>Demande de reco.</b> Le membre, le contact qu\'il cherche et pourquoi, avec la passe en trois temps : lui, vous, le contact.',
   bravo:'<b>Félicitations.</b> Un membre a fait quelque chose d\'exceptionnel : concours gagné, label obtenu. Sa photo, son nom en grand et l\'exploit.',
-  success:'<b>Le duo.</b> Les deux membres côte à côte, l\'accroche, le chiffre du résultat et leur histoire. Toujours en noir et crème : c\'est une com multigroupe.',
+  success:'<b>Le duo.</b> Les deux membres côte à côte, l\'accroche, le chiffre du résultat et leur histoire.',
   sresult:'<b>Le chiffre.</b> Le résultat en très grand, l\'accroche et les deux membres en une ligne. Idéal en story ou en première page de carrousel.',
   stemoin:'<b>Témoignage.</b> La citation en manuscrit et la signature de celui qui la dit, photo carrée, nom et entreprise.',
   merci:'<b>Dernière page du carrousel.</b> Un grand « Merci » manuscrit, le titre et les 3 chiffres de la soirée. Le prochain rendez-vous s\'affiche en bas.',
@@ -4970,7 +4970,7 @@ const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function data(){
   const v={};FIELDS.forEach(k=>{const x=$('f-'+k).value.trim();v[k]=/^non$/i.test(x)?'':x});
-  const g=['success','duo','recru','lance'].includes(S.need)?GROUPS.find(x=>x.id==='multi'):(GROUPS.find(x=>x.id===S.group)||GROUPS[0]);
+  const g=GROUPS.find(x=>x.id===S.group)||GROUPS[0];
   const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v.date);
   let d=null;if(m)d=new Date(+m[1],+m[2]-1,+m[3]);
   const h=(v.heure||'').replace(':','h');
@@ -5762,7 +5762,7 @@ async function recVideo(vid,fid){const r=await videoBlobs(vid,[fid]);if(r)give(f
 const SOON=[];
 $('needs').addEventListener('change',e=>{const wasR=S.need==='retour';save();S.need=e.target.value;loadF(S.need);if(typeof outs==='function')outs();if(typeof featUI==='function')featUI(true);if(S.tone==='duo'&&wasR!==(S.need==='retour'))reTone();S.tab=need().vis[0].id;save();ui()});
 $('groups').addEventListener('change',e=>{S.group=e.target.value;save();if(S.tone==='duo')reTone();ui()});
-function styleUI(){const v=S.tab;const cur=S.bg[v]||'auto';document.querySelectorAll('#style [data-bg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bg===cur));
+function styleUI(){const v=S.tab;const cur=S.bg[v]||'auto';document.querySelectorAll('#style [data-bg]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.bg===cur);if(b.dataset.bg==='couleur')b.hidden=S.group==='multi'});
   const fx=!['pack','video'].includes(S.need);$('style').hidden=!fx;$('style').querySelector('.opts').style.display=S.need==='retour'?'none':'';
   $('st-score').checked=!!S.score;$('st-ghost').checked=!!S.ghost;$('st-grain').checked=!!S.grain;$('st-speed').checked=!!S.speed;$('st-duo').checked=S.tone==='duo';$('f-pnum').checked=S.pnum!==false}
 $('f-pnum').addEventListener('change',e=>{S.pnum=e.target.checked;save();draw()});
