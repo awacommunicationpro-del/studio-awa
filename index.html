@@ -60,6 +60,7 @@ details.soon ol{margin:4px 0 0;padding-left:20px}
 .bank button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:#FAF6EE;color:#141414;cursor:pointer;font-size:13px;font-weight:600;min-height:44px}
 .bank button img{width:100%;aspect-ratio:1;object-fit:contain;filter:grayscale(1)}
 .bank button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.bank.fonds{grid-template-columns:repeat(3,minmax(0,1fr))}.bank.fonds button img{object-fit:cover;border-radius:6px}
 .bank .none{justify-content:center;aspect-ratio:auto}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .photos:not(:empty){margin-bottom:8px}
@@ -376,30 +377,40 @@ figure{flex:none}
     <label for="f-next">Prochain rendez-vous</label><input id="f-next" value="Prochain rendez-vous : jeudi 11 février">
     </div>
     <p class="hint">Écrivez « non » dans une case pour que rien ne s'affiche.</p>
-    <div data-need="event">
-    <label id="bank-l">Image d'illustration : un clic suffit</label>
+    <div data-need="event" id="fond-box">
+    <label id="fond-l">Image de fond</label>
+    <p class="hint">Un clic sur une photo suffit.</p>
+    <div class="bank fonds" id="fonds"></div>
+    <label for="f-fond">Ou importez votre image de fond (JPEG ou PNG)</label>
+    <div class="photos" id="fd-thumb"></div>
+    <input id="f-fond" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
+    <p class="hint">La même photo sert aux 3 affiches. Le filtre noir s'adapte à sa luminosité. Le cadrage se règle affiche par affiche, sous les aperçus.</p>
+    </div>
+    <div data-need="event" id="bank-box">
+    <label id="bank-l">Picto affiche (PNG)</label>
+    <p class="hint">Un clic sur un picto suffit.</p>
     <div class="bank" id="bank"></div>
-    <label for="f-illu">Ou importer la vôtre (PNG détouré ou photo)</label>
+    <label for="f-illu">Ou importez votre picto affiche (PNG détouré)</label>
     <input id="f-illu" type="file" accept="image/*,.jpg,.jpeg,.png,.webp">
     </div>
     <label class="check" data-need="event retour"><input id="f-nb" type="checkbox" checked> Passer les images en noir et blanc</label>
     <fieldset class="ctl" id="illu-ctl">
-      <legend>Réglages de l'image</legend>
+      <legend>Réglages du picto affiche</legend>
       <label for="f-isize">Taille <output id="o-isize">100 %</output></label><input id="f-isize" type="range" min="30" max="320" step="5" value="100">
       <label for="f-ix">Gauche ↔ droite <output id="o-ix">0</output></label><input id="f-ix" type="range" min="-60" max="60" step="1" value="0">
       <label for="f-iy">Haut ↕ bas <output id="o-iy">0</output></label><input id="f-iy" type="range" min="-60" max="60" step="1" value="0">
       <label for="f-irot">Rotation <output id="o-irot">0°</output></label><input id="f-irot" type="range" min="-60" max="60" step="1" value="0">
       <label for="f-iop">Opacité <output id="o-iop">100 %</output></label><input id="f-iop" type="range" min="15" max="100" step="5" value="100">
-      <label class="check"><input id="f-iback" type="checkbox"> Passer l'image sous le texte</label>
-      <div class="files"><button type="button" class="btn ghost" id="i-reset">Remettre l'image par défaut</button></div>
-      <p class="hint">L'image peut dépasser du cadre : elle est simplement coupée au bord du visuel.</p>
+      <label class="check"><input id="f-iback" type="checkbox"> Passer le picto sous le texte</label>
+      <div class="files"><button type="button" class="btn ghost" id="i-reset">Remettre les réglages par défaut</button></div>
+      <p class="hint">Le picto peut dépasser du cadre : il est simplement coupé au bord du visuel.</p>
     </fieldset>
     <div data-need="event">
-    <label for="f-logo">Logo du lieu qui nous reçoit (PNG)</label>
+    <label for="f-logo">Logo partenaire (PNG)</label>
     <input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
     <div class="files"><button type="button" class="btn ghost" id="rm-logo">Retirer le logo</button></div>
     </div>
-    <p class="hint">Exemple prérempli, à remplacer par votre évènement. « Sans image » remet le tracé en pointillés.</p>
+    <p class="hint">Exemple prérempli, à remplacer par votre évènement. « Sans picto » remet le tracé en pointillés.</p>
   </form>
 </aside>
 
@@ -420,7 +431,7 @@ figure{flex:none}
   <fieldset class="ctl crop" id="crop" hidden>
     <legend>Cadrage de cette photo</legend>
     <div class="files" data-need="duo" hidden><button type="button" class="btn ghost" data-sc="s1">Photo membre 1</button><button type="button" class="btn ghost" data-sc="s2">Photo membre 2</button></div>
-    <p class="hint">Faites glisser la photo dans un des aperçus pour la déplacer. Le cadrage vaut pour les 3 formats ; la photo remplit toujours le cadre, sans déformation.</p>
+    <p class="hint">Faites glisser la photo dans un des aperçus pour la déplacer. Le cadrage vaut pour tous les formats ; la photo remplit toujours le cadre, sans déformation.</p>
     <label for="c-z">Zoom <output id="o-cz">100 %</output></label><input id="c-z" type="range" min="100" max="300" step="5" value="100">
     <label for="c-x">Gauche ↔ droite</label><input id="c-x" type="range" min="0" max="100" step="1" value="50">
     <label for="c-y">Haut ↕ bas</label><input id="c-y" type="range" min="0" max="100" step="1" value="50">
@@ -4675,10 +4686,17 @@ const EVENT_VIS=[
   {id:'j3',name:'Relance J-3',fmts:['post','carre','story']},
   {id:'places',name:'Dernières places',fmts:['post','carre','story']},
   {id:'complet',name:'Complet',fmts:['post','carre','story']},
-  {id:'infos',name:'Infos pratiques',fmts:['post','carre','story','a4']}
+  {id:'infos',name:'Infos pratiques',fmts:['post','carre','story','a4']},
+  {id:'photo1',name:'Affiche photo 1',fmts:['post','carre','story','a4']},
+  {id:'photo2',name:'Affiche photo 2',fmts:['post','carre','story','a4']},
+  {id:'photo3',name:'Affiche photo 3',fmts:['post','carre','story','a4']}
 ];
+/* Affiches photo : fonds fournis [id, nom, cadrage par affiche {1,2,3} en fraction x, y, zoom ; hauteur en carré ; descente de la photo sous le titre de l'affiche 1]. */
+const FONDS=[['victoire','Victoire',{1:[.5,0],2:[.3,.6],3:[.5,.2]},{1:.43}],['smash','Smash',{1:[.9,0],2:[.9,.25],3:[.8,0]}],['poignee','Poignée de main',{1:[.5,.3],2:[.5,.5],3:[.5,1]},{3:.57}],['equipe','Équipe padel',{1:[.5,0],2:[1,.2],3:[.5,0]}],['afterwork','Afterwork',{1:[.5,0],2:[1,.2],3:[.5,0]}],['stade','Au stade',{1:[.5,0],2:[1,.2],3:[.5,0]}],['golf','Golf',{1:[1,.7,1.4],2:[1,.9],3:[.95,1,1.2]},{1:.61}],['rugby','Rugby',{1:[.9,0],2:[.9,0],3:[.9,0]},null,.3],['dejeuner','Déjeuner',{1:[.5,.85],2:[1,.6],3:[.5,1,1.2]},{1:.7}]];
+const FAUTO={photo1:'victoire',photo2:'smash',photo3:'poignee'};
+const isAph=t=>S.need==='event'&&/^photo[123]$/.test(t);
 const NEEDS=[
-  {id:'event',name:'1. Annonce évènement et relances',sub:'6 visuels',vis:EVENT_VIS},
+  {id:'event',name:'1. Annonce évènement et relances',sub:'9 visuels',vis:EVENT_VIS},
   {id:'retour',name:'2. Retour évènement (carrousel)',sub:'carrousel',get vis(){const F3=['post','carre','story'],n=P.filter(Boolean).length;
     return [{id:'couv',name:'1. Couverture',fmts:F3},...Array.from({length:Math.max(0,n-1)},(_,i)=>({id:'p'+(i+2),name:(i+2)+'. Photo '+(i+2),fmts:F3})),{id:'merci',name:(Math.max(1,n)+1)+'. Merci',fmts:F3}]}}
 ];
@@ -4698,6 +4716,9 @@ NEEDS.sort((a,b)=>parseInt(a.name)-parseInt(b.name));
 const need=()=>NEEDS.find(n=>n.id===S.need)||NEEDS[0];
 let VISUALS=EVENT_VIS;
 const NOTES={
+  photo1:'<b>Affiche photo 1, grand titre.</b> Votre photo en plein cadre sous un filtre noir. Le début du titre est en contour, la suite en plein, les infos sont en bas. Idéale pour une photo de groupe.',
+  photo2:'<b>Affiche photo 2, grande date.</b> Le jour en très grand à gauche. Choisissez une photo dont le sujet est à droite, ou décalez-la avec le cadrage.',
+  photo3:'<b>Affiche photo 3, cadre et bandeau.</b> Titre centré dans un cadre fin ; date, heure et lieu dans un bandeau à la couleur du groupe. Va avec toutes les photos.',
   annonce:'<b>Affiche de match.</b> Le jour en très grand, comme un score. Le mot manuscrit dit le type d\'évènement, la pastille de couleur l\'heure. L\'image d\'illustration prend la place du tracé en pointillés.',
   j7:'<b>Compte à rebours.</b> La frise des 8 jours avance toute seule : J-7 calculé depuis la date de l\'évènement, rien à ressaisir.',
   j3:'<b>Compte à rebours.</b> Même mise en page que J-7, la frise avance de 4 cases.',
@@ -4743,7 +4764,7 @@ let illuSrc=null,illu=null,venue=null; // image d'illustration (source, rendu) e
 const DEF={};FIELDS.forEach(k=>DEF[k]=$('f-'+k).value);var FN={};
 function loadF(n){const o=FN[n]||{};FIELDS.forEach(k=>{$('f-'+k).value=o[k]!=null?o[k]:DEF[k]})}
 var saved_pmois=false;try{const s=JSON.parse(localStorage.getItem('awa-studio')||'null');if(s){S={...S,...s.S};if(s.fn)FN=s.fn;else if(s.f)FN[S.need]=s.f;if(Object.values(FN).some(o=>o&&o.pmois))saved_pmois=true;loadF(S.need)}}catch(e){}
-function save(){try{const f={};FIELDS.forEach(k=>f[k]=$('f-'+k).value);FN[S.need]=f;localStorage.setItem('awa-studio',JSON.stringify({S:{...S,illu:S.illu==='custom'?'none':S.illu},fn:FN}))}catch(e){}}
+function save(){try{const f={};FIELDS.forEach(k=>f[k]=$('f-'+k).value);FN[S.need]=f;localStorage.setItem('awa-studio',JSON.stringify({S:{...S,illu:S.illu==='custom'?'none':S.illu,fond:S.fond==='custom'?null:S.fond},fn:FN}))}catch(e){}}
 
 /* ---------- Logo ---------- */
 const logos={};
@@ -5193,12 +5214,21 @@ function memo(d,w=860,px=34){
 /* ---------- Photos du besoin 2 ---------- */
 const PS=[],P=[]; // sources et rendus (N&B), 10 au plus
 function gray(c){const x=c.getContext('2d');const px=x.getImageData(0,0,c.width,c.height),a=px.data;const LUT=S.tone==='duo'&&S.need!=='retour'?toneLUT():null;for(let i=0;i<a.length;i+=4){let l=.299*a[i]+.587*a[i+1]+.114*a[i+2];l=Math.round(Math.max(0,Math.min(255,(l-128)*1.15+128)));if(LUT){const q=LUT[l];a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]}else a[i]=a[i+1]=a[i+2]=l}x.putImageData(px,0,0);return c}
-let PT=null,PTs=null,PF=null,PFs=null,PO=null,POs=null,PC=null,PCs=null;const SPS={},SPH={};function photo(i){return i==='pt'?PT:i==='pf'?PF:i==='po'?PO:i==='pc'?PC:i==='pa'?PA:/^[sf]\d$/.test(i)?SPH[i]||null:P[i]||null}
+let PT=null,PTs=null,PF=null,PFs=null,PO=null,POs=null,PC=null,PCs=null;const SPS={},SPH={};const FD={};let FDs=null;function photo(i){if(/^photo[123]$/.test(i))return fondOf(i);return i==='pt'?PT:i==='pf'?PF:i==='po'?PO:i==='pc'?PC:i==='pa'?PA:/^[sf]\d$/.test(i)?SPH[i]||null:P[i]||null}
 const FILT='filter' in CanvasRenderingContext2D.prototype;
 function coverImg(c,im,x,y,w,h,cr){const z=cr?cr.z:1,fx=cr?cr.x:.5,fy=cr?cr.y:.5,b=cr&&cr.b?cr.b:1;const r=Math.max(w/im.width,h/im.height)*z;const dw=im.width*r,dh=im.height*r;
   c.save();{let fl=b!==1?`brightness(${b})`:'';if(im.tagName==='VIDEO'&&$('f-nb').checked)fl='grayscale(1) contrast(1.15) '+fl;if(fl&&FILT)c.filter=fl}c.drawImage(im,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh);c.restore();
   if(b!==1&&!FILT){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();if(b>1){c.globalCompositeOperation='screen';c.fillStyle=`rgba(255,255,255,${Math.min(.8,(b-1)*.6)})`}else{c.fillStyle=`rgba(0,0,0,${(1-b)*.8})`}c.fillRect(x,y,w,h);c.restore()}}
-const CR=[];const crOf=i=>CR[i]||(CR[i]={z:1,x:.5,y:.5,b:1});
+/* Photo de fond des affiches : celle importée, sinon celle choisie, sinon l'exemple de chaque affiche. */
+const fondId=v=>S.fond&&S.fond!=='custom'?S.fond:FAUTO[v];
+function prepFond(im){const c=toCanvas(im,2400);if($('f-nb').checked)gray(c);const t=document.createElement('canvas');t.width=t.height=16;const x=t.getContext('2d');x.drawImage(c,0,0,16,16);const p=x.getImageData(0,0,16,16).data;let l=0;for(let i=0;i<p.length;i+=4)l+=.299*p[i]+.587*p[i+1]+.114*p[i+2];c.luma=l/256;return c}
+function fondOf(v){if(S.fond==='custom'&&FDs){if(!FD.custom)FD.custom=prepFond(FDs);return FD.custom}
+  const id=fondId(v),e=FD[id];if(e&&e.width)return e;if(FD['_'+id]&&FD['_'+id].width){return FD[id]=prepFond(FD['_'+id])}
+  loadFond(id);return null}
+const FQ={};function loadFond(id){return FQ[id]=FQ[id]||fetch(`fonds/${id}.webp`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{FD['_'+id]=im;ok();queue();setTimeout(cropUI,80)};im.onerror=ko;im.src=URL.createObjectURL(b)})).catch(()=>{setTimeout(()=>{delete FQ[id]},4000);toast('Photo de fond indisponible')})}
+function reFond(){for(const k in FD)if(k[0]!=='_')delete FD[k]}
+function crDef(i){const q=/^photo([123])$/.exec(i);if(!q||S.fond==='custom')return{z:1,x:.5,y:.5,b:1};const f=FONDS.find(x=>x[0]===fondId(i)),p=f?f[2][q[1]]:[.5,.5];return{z:p[2]||1,x:p[0],y:p[1],b:1,auto:true}}
+const CR=[];const crOf=i=>CR[i]||(CR[i]=crDef(i));
 /* Remplit un cadre avec la photo i ; sinon l'image de la banque sur fond sable ; sinon un fond vide. */
 function frame(c,i,x,y,w,h){
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
@@ -5389,7 +5419,94 @@ function photoPage(c,f,d,i){
   font(c,400,34*u,F.anton);c.fillStyle='rgba(255,255,255,.7)';c.fillText('/ '+String(n+1).padStart(2,'0'),W-80*u,yb)}
 }
 
-/* ---------- Les 6 visuels du besoin 1 ---------- */
+/* ---------- Affiches photo : photo plein cadre + filtre noir + infos ---------- */
+const W1='#FAF6EE',ink=a=>`rgba(10,10,10,${Math.min(.97,a)})`;
+const aphCr=(v,f)=>{const cr=crOf(v),q=f.wide&&cr.auto&&FONDS.find(x=>x[0]===fondId(v)),y=q&&q[3]&&q[3][v.slice(-1)];return y!=null&&y!==false?{...cr,y}:cr};
+/* Pose la photo puis le filtre ; une photo claire reçoit un filtre plus dense. stops : [position, opacité]. */
+function aphBg(c,f,v,stops,side){const {W,H}=f;c.fillStyle='#141414';c.fillRect(0,0,W,H);const im=photo(v),cr=aphCr(v,f);
+  /* Affiche 1 : une photo sans ciel au-dessus des têtes descend sous le titre et se fond dans le noir. */
+  const fd=S.fond==='custom'?null:FONDS.find(x=>x[0]===fondId(v));const low=im&&v==='photo1'?fd&&fd[4]?H*fd[4]:im.height/im.width<1.42?H*(f.wide?.17:.21):0:0;
+  if(im){c.save();c.beginPath();c.rect(0,low,W,H-low);c.clip();coverImg(c,im,0,low,W,H-low,cr);c.restore();
+    if(low){const q=c.createLinearGradient(0,low-1,0,low+H*.24);q.addColorStop(0,'#141414');q.addColorStop(1,'rgba(20,20,20,0)');c.fillStyle=q;c.fillRect(0,low-1,W,H*.24+1)}}
+  const ex=im?Math.max(0,Math.min(.38,(im.luma*(cr.b||1)-55)/255*.95)):0;const add=a=>a+(1-a)*ex;
+  const g=c.createLinearGradient(0,0,0,H);stops.forEach(([p,a])=>g.addColorStop(p,ink(add(a))));c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(side){const h=c.createLinearGradient(0,0,W,0);side.forEach(([p,a])=>h.addColorStop(p,ink(a)));c.fillStyle=h;c.fillRect(0,0,W,H)}}
+/* Logo blanc + pastille du groupe ; renvoie la hauteur. align : left, center, right. */
+function aphLogo(c,d,x,y,u,align){const im=logoImg('#FFFFFF'),lh=(d.multi?92:60)*u,lw=lh*2.4,px=24;font(c,800,px*u,F.sans);const pw=d.multi?lw:spacedW(c,UP(d.g.name),px*.24*u)+px*1.8*u;
+  const bx=align==='left'?x:align==='right'?x-Math.max(pw,lw):x-pw/2;const lx=align==='left'?x:align==='right'?x-Math.max(pw,lw)/2-lw/2:x-lw/2;
+  if(im.complete&&im.naturalWidth)c.drawImage(im,lx,y,lw,lh);if(d.multi)return lh;groupPill(c,d,bx,y+lh+20*u,u,'left',px);return lh+20*u+px*2*u}
+function aphLogoH(d,u){return d.multi?92*u:128*u}
+function line(c,t,x,y,px,w,fam,maxW,col=W1,align='left'){let s=px;font(c,w,s,fam);while(c.measureText(t).width>maxW&&s>10){s-=1;font(c,w,s,fam)}c.fillStyle=col;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(t,x,y);return s}
+/* Coupe le titre en 2 lignes équilibrées, de préférence avant « & », « et » ou « : ». */
+function splitTitle(t){const w=UP(t).split(/\s+/).filter(Boolean);if(w.length<2)return w;let k=w.findIndex((x,i)=>i&&/^(&|ET|\+|X|AU|AUX|CHEZ|À)$/.test(x));
+  if(k<1||w.slice(0,k).join(' ').length>w.join(' ').length*.7){let best=1e9;k=1;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' ').length,b=w.slice(i).join(' ').length,m=Math.max(a,b)+(/^(DE|DU|DES|D|LA|LE|LES|EN|SUR|AVEC|UN|UNE)$/.test(w[i-1])?8:0);if(m<best){best=m;k=i}}}
+  return[w.slice(0,k).join(' '),w.slice(k).join(' ')]}
+const AD=/[ÀÂÄÉÈÊËÎÏÔÖÙÛÜ]/;
+/* Hauteur visible d'une ligne Anton : capitales .86, accent en plus. */
+const capH=(t,s)=>s*(AD.test(t)?1.08:.87);
+function fitS(c,t,px,maxW,sp=0){let s=px;font(c,400,s,F.anton);while(c.measureText(t).width+sp*[...t].length>maxW&&s>14){s-=2;font(c,400,s,F.anton)}return s}
+function venuePlate(c,x,y,w,h,u){if(!venue)return;const r=Math.min(w/venue.width,h/venue.height),dw=venue.width*r,dh=venue.height*r,p=14*u;rrect(c,x-dw/2-p,y+(h-dh)/2-p,dw+2*p,dh+2*p,8*u);c.fillStyle=W1;c.fill();c.drawImage(venue,x-dw/2,y+(h-dh)/2,dw,dh)}
+const dateOf=d=>d.date?d.dateCourt:'';const inscOf=d=>d.insc?www(d.insc):'';
+
+function aph1(c,f,d){const {W,H}=f,u=W/1080,st=f.id==='story',sq=!!f.wide,M=70*u,top=(st?220:f.id==='a4'?80:sq?46:56)*u,bot=H-(st?250:f.id==='a4'?80:sq?52:64)*u;
+  aphBg(c,f,'photo1',[[0,.84],[.36,.5],[.58,.16],[.84,.92],[1,.95]]);
+  let y=top;const mw=W-2*M;
+  if(d.type){const s=(sq?84:104)*u;y+=s*.8;line(c,cap(d.type),W/2,y,s,SW,F.script,mw,W1,'center');y+=s*.24}
+  const L=splitTitle(d.titre||'');
+  if(L.length){const s1=fitS(c,L[0],(L.length>1?(sq?160:220):(sq?190:240))*u,mw,8*u),out=L.length>1;y+=capH(L[0],s1);font(c,400,s1,F.anton);
+    c.textBaseline='alphabetic';c.lineJoin='round';
+    if(out){c.strokeStyle=W1;c.lineWidth=Math.max(2.5*u,s1*.021);const ch=[...L[0]],sp=8*u,tot=ch.reduce((a,x)=>a+c.measureText(x).width,0)+sp*(ch.length-1);let x=W/2-tot/2;c.textAlign='left';ch.forEach(k=>{c.strokeText(k,x,y);x+=c.measureText(k).width+sp})}
+    else{c.fillStyle=W1;c.textAlign='center';c.fillText(L[0],W/2,y)}
+    if(out){const s2=fitS(c,L[1],(sq?110:140)*u,mw);y+=20*u+capH(L[1],s2);font(c,400,s2,F.anton);c.fillStyle=W1;c.textAlign='center';c.fillText(L[1],W/2,y)}}
+  /* bas : infos à gauche, logo à droite */
+  const lh=aphLogoH(d,u);font(c,800,24*u,F.sans);const lw=d.multi?221*u:Math.max(144*u,spacedW(c,UP(d.g.name),5.76*u)+43*u);
+  aphLogo(c,d,W-M,bot-lh,u,'right');if(venue)venuePlate(c,W-M-lw/2,bot-lh-120*u,Math.min(200*u,lw-28*u),74*u,u);
+  const iw=W-2*M-lw-40*u;let b=bot;const up=(t,px,w,fam,gap)=>{if(!t)return;line(c,t,M,b-px*u*.12,px*u,w,fam,iw);b-=(px+gap)*u};
+  up(inscOf(d)&&'Inscription : '+inscOf(d),28,700,F.sans,18);up(d.addr,26,500,F.sans,10);up(d.lieu,33,800,F.sans,24);
+  if(d.h){const s=(sq?48:52)*u;line(c,UP(d.h),M,b,s,400,F.anton,iw);b-=s*.86+16*u}
+  if(dateOf(d)){line(c,UP(dateOf(d)),M,b,(sq?76:84)*u,400,F.anton,iw)}}
+
+function aph2(c,f,d){const {W,H}=f,u=W/1080,st=f.id==='story',sq=!!f.wide,M=70*u,top=(st?220:f.id==='a4'?80:sq?52:64)*u,bot=H-(st?250:f.id==='a4'?80:sq?52:64)*u,mw=W-2*M;
+  aphBg(c,f,'photo2',[[0,.1],[.55,.12],[.9,.92],[1,.95]],[[0,.86],[.45,.56],[.85,.08],[1,.04]]);
+  const y0=top+aphLogo(c,d,M,top,u,'left');
+  /* bas : type, titre, filet, lieu et inscription */
+  let b=bot;const hasR=!!inscOf(d),lw=hasR&&(d.lieu||d.addr)?mw*.52:mw,ad=[d.adresse,d.ville.replace(/^\d{5}\s*/,'')].filter(Boolean).join(', ');
+  const lines=(d.lieu?1:0)+(ad?1:0),two=lines===2||hasR;
+  if(d.lieu||ad||hasR){const y2=b-4*u,y1=b-42*u;
+    if(d.lieu)line(c,d.lieu,M,ad?y1:y2,28*u,800,F.sans,lw);if(ad)line(c,ad,M,y2,26*u,500,F.sans,lw);
+    if(hasR){const x=d.lieu||ad?W-M:M,al=d.lieu||ad?'right':'left',rw=d.lieu||ad?mw*.44:mw;line(c,'Inscription',x,y1,28*u,800,F.sans,rw,W1,al);line(c,inscOf(d),x,y2,26*u,500,F.sans,rw,W1,al)}
+    b-=(two?90:52)*u;c.fillStyle=dAcc(d);c.fillRect(M,b,mw,4*u);b-=28*u}
+  if(d.titre){const T0=UP(d.titre),px=(sq?92:112)*u;let s=fitS(c,T0,px,mw-(venue?230*u:0)),ls=[T0];if(s<px*.72){ls=splitTitle(d.titre);s=Math.min(...ls.map(l=>fitS(c,l,px*.9,mw-(venue?230*u:0))))}
+    font(c,400,s,F.anton);c.fillStyle=W1;c.textAlign='left';c.textBaseline='alphabetic';if(venue)venuePlate(c,W-M-100*u,b-86*u,170*u,74*u,u);
+    for(let i=ls.length-1;i>=0;i--){c.fillText(ls[i],M,b);b-=capH(ls[i],s)+(i?14*u:0)}b-=16*u}
+  if(d.type){const s=(sq?72:84)*u;line(c,cap(d.type),M,b-s*.1,s,SW,F.script,mw);b-=s*.9}
+  /* date : remplit la place restante, à gauche */
+  if(d.date||d.h){const parts=d.date?[['j',44],['n',360],['m',100]]:[];if(d.h)parts.push(['h',58]);
+    const hOf=(p,k)=>p==='j'?44*1.05*k:p==='n'?360*.87*k+22*k:p==='m'?capH(UP(d.mois),100*k)+22*k:58*.87*k+20*k;
+    const av=b-y0-(sq?44:70)*u;const tot=parts.reduce((a,[p])=>a+hOf(p,1),0);const k=Math.min(st?1.4*u:1.12*u,av/tot);let y=y0+(sq?22:35)*u+(av-tot*k)/2;
+    parts.forEach(([p])=>{y+=hOf(p,k);if(p==='j'){font(c,700,44*k,F.sans);c.fillStyle=W1;c.textBaseline='alphabetic';spaced(c,UP(d.jour),M,y,13*k,'left')}
+      else line(c,p==='n'?d.num:p==='m'?UP(d.mois):UP(d.h),M-(p==='n'?8*k:0),y,(p==='n'?360:p==='m'?100:58)*k,400,F.anton,W*.6)})}}
+
+function aph3(c,f,d){const {W,H}=f,u=W/1080,st=f.id==='story',sq=!!f.wide,m=40*u,y0=(st?200:40)*u,y1=H-(st?230:40)*u,bh=(sq?170:200)*u;
+  aphBg(c,f,'photo3',[[0,.72],[.28,.36],[.52,.7],[1,.8]]);
+  c.strokeStyle='rgba(250,246,238,.75)';c.lineWidth=2*u;c.strokeRect(m,y0,W-2*m,y1-y0);
+  aphLogo(c,d,W/2,y0+(st?70:sq?40:56)*u,u,'center');
+  /* bandeau : date, heure, lieu */
+  const acc=dAcc(d),on1=onCol(acc),cells=[];const city=d.ville;
+  if(d.date)cells.push([1.05,UP(d.jour),d.num+' '+UP(d.mois)]);if(d.h)cells.push([.85,'À',UP(d.h)]);if(d.lieu||d.adresse||city)cells.push([1.45,null]);
+  let b=y1-28*u;
+  if(cells.length){const by=y1-bh;c.fillStyle=acc;c.fillRect(m,by,W-2*m,bh);const tw=cells.reduce((a,x)=>a+x[0],0);let x=m;
+    cells.forEach(([w,l,t],i)=>{const cw=(W-2*m)*w/tw,cx=x+cw/2,cy=by+bh/2,mx=cw-36*u;if(i){c.save();c.globalAlpha=.4;c.fillStyle=on1;c.fillRect(x-1*u,by+bh*.2,2*u,bh*.6);c.restore()}
+      if(l!==null){font(c,700,21*u,F.sans);c.fillStyle=on1;c.textBaseline='alphabetic';spaced(c,l,cx,cy-26*u,4*u);line(c,t,cx,cy+42*u,56*u,400,F.anton,mx,on1,'center')}
+      else{const L=[[d.lieu,30,800],[d.adresse,23,600],[city,23,600]].filter(q=>q[0]);const tot=L.reduce((a,q)=>a+q[1]*1.36,0)*u;let y=cy-tot/2;L.forEach(([t2,px,wt])=>{y+=px*1.36*u;line(c,t2,cx,y-px*.36*u,px*u,wt,F.sans,mx,on1,'center')})}
+      x+=cw});b=by-34*u}
+  if(inscOf(d)){line(c,'Inscription : '+inscOf(d),W/2,b-4*u,29*u,700,F.sans,W-4*m,W1,'center');b-=62*u}
+  if(venue){venuePlate(c,W/2,b-74*u,260*u,74*u,u);b-=116*u}
+  const L=splitTitle(d.titre||''),mw=W-2*m-90*u,P=L.length>1?(st?[230,152]:sq?[140,100]:[200,132]):[st?230:sq?170:210];
+  for(let i=L.length-1;i>=0;i--){const s=fitS(c,L[i],P[i]*u,mw);line(c,L[i],W/2,b,s,400,F.anton,mw,W1,'center');b-=capH(L[i],s)+(i?22*u:14*u)}
+  if(d.type){const s=(sq?84:112)*u;line(c,cap(d.type),W/2,b-s*.14,s,SW,F.script,mw,W1,'center')}}
+
+/* ---------- Les visuels du besoin 1 ---------- */
 const on=(t,row)=>t?row:null;
 /* Déroulé : tracé en pointillés, un rond par moment (le dernier plein, couleur du groupe), heure en Anton au-dessus, moment en capitales dessous. */
 function steps(d,L,W){const n=L.length;return R.custom(190,W,(c,cx,y,k0,mw)=>{const k=Math.min(k0,mw/W);const w=W*k,x0=cx-w/2,cw=w/n;const yl=y+92*k;
@@ -5455,6 +5572,7 @@ const T={
     const st=f.id==='story';
     return{info,spec:[R.script('Merci',st?300:260),R.caps('à tous les participants',26,.32,d.acc),R.gap(20),on(d.titre,R.title(d.titre,st?100:88,2)),on(d.dateCourt,R.text(d.dateCourt,28,600)),R.gap(24),statsRow(d,860,st?150:130),R.gap(14),on(d.merci,R.text(d.merci,26,500))].filter(Boolean)};
   },
+  photo1(){return{full:aph1}},photo2(){return{full:aph2}},photo3(){return{full:aph3}},
   couv(d,f){return{full:cover}},
   bienvenue(d,f){
     const info=d.site||d.job;const st=f.id==='story';const deco=(c,f,d)=>reseau(c,f,d);
@@ -5643,6 +5761,7 @@ function ui(){
   VISUALS=need().vis;if(!VISUALS.some(v=>v.id===S.tab))S.tab=VISUALS[0].id;
   $('needs').innerHTML=NEEDS.map(n=>`<option value="${n.id}"${n.id===S.need?' selected':''}>${n.name}</option>`).join('')+(SOON.length?`<optgroup label="Bientôt, après validation">${SOON.map((t,i)=>`<option disabled>${i+13}. ${t}</option>`).join('')}</optgroup>`:'');
   document.querySelectorAll('[data-need]').forEach(el=>el.hidden=!el.dataset.need.split(' ').includes(S.need));
+  {const a=isAph(S.tab),e=S.need==='event';$('fond-box').hidden=!a;$('bank-box').hidden=!e||a}
   outs();if($('sigfull'))$('sigfull').hidden=$('f-sigmode').value!=='full';
   $('tabs').innerHTML=VISUALS.map(v=>`<button type="button" role="tab" data-t="${v.id}" aria-selected="${v.id===S.tab}">${v.name}</button>`).join('');
   const v=VISUALS.find(x=>x.id===S.tab)||VISUALS[0];
@@ -5763,7 +5882,7 @@ const SOON=[];
 $('needs').addEventListener('change',e=>{const wasR=S.need==='retour';save();S.need=e.target.value;loadF(S.need);if(typeof outs==='function')outs();if(typeof featUI==='function')featUI(true);if(S.tone==='duo'&&wasR!==(S.need==='retour'))reTone();S.tab=need().vis[0].id;save();ui()});
 $('groups').addEventListener('change',e=>{S.group=e.target.value;save();if(S.tone==='duo')reTone();ui()});
 function styleUI(){const v=S.tab;const cur=S.bg[v]||'auto';document.querySelectorAll('#style [data-bg]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.bg===cur);if(b.dataset.bg==='couleur')b.hidden=S.group==='multi'});
-  const fx=!['pack','video'].includes(S.need);$('style').hidden=!fx;$('style').querySelector('.opts').style.display=S.need==='retour'?'none':'';
+  const fx=!['pack','video'].includes(S.need);$('style').hidden=!fx;$('style').querySelector('.opts').style.display=S.need==='retour'?'none':'';{const a=isAph(S.tab);$('style').querySelector('.seg').style.display=a?'none':'';['score','ghost','speed'].forEach(k=>$('st-'+k).parentElement.style.display=a?'none':'')}
   $('st-score').checked=!!S.score;$('st-ghost').checked=!!S.ghost;$('st-grain').checked=!!S.grain;$('st-speed').checked=!!S.speed;$('st-duo').checked=S.tone==='duo';$('f-pnum').checked=S.pnum!==false}
 $('f-pnum').addEventListener('change',e=>{S.pnum=e.target.checked;save();draw()});
 function reTone(){makeIllu();makePhotos();makePT();if(typeof SPS==='object')for(const k in SPS)if(SPS[k])SPH[k]=gray(toCanvas(SPS[k],1800))}
@@ -5788,7 +5907,7 @@ const isVid=im=>!!im&&im.tagName==='VIDEO';
 function makePhotos(){P.length=0;PS.forEach((im,i)=>{if(isVid(im)){P[i]=im;return}const c=toCanvas(im,1800);P[i]=$('f-nb').checked?gray(c):c})}
 $('f-nb').addEventListener('change',()=>{makeIllu();makePhotos();makePT();draw()});
 const TH=[];
-function makePT(){PT=PTs?($('f-nb').checked?gray(toCanvas(PTs,1800)):toCanvas(PTs,1800)):null;PF=PFs?($('f-nb').checked?gray(toCanvas(PFs,1800)):toCanvas(PFs,1800)):null;PO=POs?($('f-nb').checked?gray(toCanvas(POs,1800)):toCanvas(POs,1800)):null;PC=PCs?($('f-nb').checked?gray(toCanvas(PCs,1800)):toCanvas(PCs,1800)):null;PA=PAs?($('f-nb').checked?gray(toCanvas(PAs,2400)):toCanvas(PAs,2400)):null}
+function makePT(){reFond();PT=PTs?($('f-nb').checked?gray(toCanvas(PTs,1800)):toCanvas(PTs,1800)):null;PF=PFs?($('f-nb').checked?gray(toCanvas(PFs,1800)):toCanvas(PFs,1800)):null;PO=POs?($('f-nb').checked?gray(toCanvas(POs,1800)):toCanvas(POs,1800)):null;PC=PCs?($('f-nb').checked?gray(toCanvas(PCs,1800)):toCanvas(PCs,1800)):null;PA=PAs?($('f-nb').checked?gray(toCanvas(PAs,2400)):toCanvas(PAs,2400)):null}
 $('f-apho').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)loadImg(f,im=>{PAs=im;CR.pa={z:1,x:.5,y:.5};makePT();
   $('pa-thumb').innerHTML=`<div class="ph"><button type="button" class="pick" aria-label="Photo de l'animateur" style="background-image:url(${toCanvas(im,240).toDataURL('image/jpeg',.8)})"></button><button type="button" class="rm" data-rmpa aria-label="Retirer la photo">×</button></div>`;ui()})});
 $('pa-thumb').addEventListener('click',e=>{if(!e.target.closest('[data-rmpa]'))return;PAs=PA=null;$('pa-thumb').innerHTML='';ui()});
@@ -5853,11 +5972,17 @@ $('photos').addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),p
   if(r){const i=+r.dataset.rm;if(isVid(PS[i]))PS[i].pause();PS.splice(i,1);TH.splice(i,1);CR.splice(i,1)}else if(p&&+p.dataset.p>0){const i=+p.dataset.p;PS.unshift(PS.splice(i,1)[0]);TH.unshift(TH.splice(i,1)[0]);CR.unshift(CR.splice(i,1)[0])}else return;
   makePhotos();photosUI();ui()});
 const IDEF={isize:100,ix:0,iy:0,irot:0,iop:100};
-function outs(){$('o-isize').textContent=$('f-isize').value+' %';$('o-ix').textContent=$('f-ix').value;$('o-iy').textContent=$('f-iy').value;$('o-irot').textContent=$('f-irot').value+'°';$('o-iop').textContent=$('f-iop').value+' %';$('f-iback').checked=!!S.iback;$('illu-ctl').hidden=S.illu==='none'||S.need!=='event'}
+function fondsUI(){const cur=S.fond==='custom'?'':S.fond||'';$('fonds').innerHTML=FONDS.map(([id,n])=>`<button type="button" data-fd="${id}" aria-pressed="${cur===id}"><img src="fonds/${id}.webp" alt="" loading="lazy">${n}</button>`).join('');
+  $('fd-thumb').innerHTML=S.fond==='custom'&&FDs?`<div class="ph"><button type="button" class="pick" aria-label="Votre photo de fond" style="background-image:url(${toCanvas(FDs,240).toDataURL('image/jpeg',.8)})"></button><button type="button" class="rm" data-rmfd aria-label="Retirer la photo">×</button></div>`:''}
+function setFond(id){S.fond=id;if(id!=='custom')FDs=null;delete FD.custom;['photo1','photo2','photo3'].forEach(k=>delete CR[k]);save();fondsUI();ui()}
+$('fonds').addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(b)setFond(b.dataset.fd)});
+$('f-fond').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)loadImg(f,im=>{FDs=im;setFond('custom')})});
+$('fd-thumb').addEventListener('click',e=>{if(e.target.closest('[data-rmfd]'))setFond(null)});
+function outs(){$('o-isize').textContent=$('f-isize').value+' %';$('o-ix').textContent=$('f-ix').value;$('o-iy').textContent=$('f-iy').value;$('o-irot').textContent=$('f-irot').value+'°';$('o-iop').textContent=$('f-iop').value+' %';$('f-iback').checked=!!S.iback;$('illu-ctl').hidden=S.illu==='none'||S.need!=='event'||isAph(S.tab)}
 $('illu-ctl').addEventListener('input',e=>{if(e.target.id==='f-iback'){S.iback=e.target.checked;save()}outs()});
 $('i-reset').addEventListener('click',()=>{for(const k in IDEF)$('f-'+k).value=IDEF[k];S.iback=false;save();outs();draw()});
 $('f-logo').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadImg(f,im=>{venue=toCanvas(im,900);draw()})});
-function bankUI(){$('bank').innerHTML=BANK.map(([id,n])=>`<button type="button" data-b="${id}" aria-pressed="${S.illu===id}"><img src="bank/${id}.webp" alt="" loading="lazy">${n}</button>`).join('')+`<button type="button" class="none" data-b="none" aria-pressed="${S.illu==='none'}">Sans image</button>`}
+function bankUI(){$('bank').innerHTML=BANK.map(([id,n])=>`<button type="button" data-b="${id}" aria-pressed="${S.illu===id}"><img src="bank/${id}.webp" alt="" loading="lazy">${n}</button>`).join('')+`<button type="button" class="none" data-b="none" aria-pressed="${S.illu==='none'}">Sans picto</button>`}
 function loadBank(id){
   if(!id||id==='none'||id==='custom'){if(id!=='custom'){illuSrc=illu=null;draw()}return}
   fetch(`bank/${id}.webp`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const im=new Image();im.onload=()=>{if(S.illu!==id)return;illuSrc=im;makeIllu();draw()};im.src=URL.createObjectURL(b)}).catch(()=>toast('Image indisponible'));
@@ -5866,16 +5991,16 @@ $('bank').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!
 $('rm-logo').addEventListener('click',()=>{venue=null;$('f-logo').value='';draw()});
 
 /* ---------- Cadrage des photos ---------- */
-const curPhoto=()=>{if(S.need==='success')return SPH.f3?'f3':-1;if(S.need==='duo'){const t=S.sc||'s1';return SPH[t]?t:SPH.s1?'s1':SPH.s2?'s2':-1}if(S.need==='membre')return PT?'pt':-1;if(S.need==='prog')return S.tab==='progfeat'&&PF?'pf':-1;if(S.need==='offre')return PO?'po':-1;if(S.need==='capsule')return PC?'pc':-1;if(S.need==='pack')return -1;if(S.need!=='retour')return -1;const t=S.tab;const i=t==='couv'?0:/^p\d+$/.test(t)?+t.slice(1)-1:-1;return i>=0&&P[i]?i:-1};
+const curPhoto=()=>{if(isAph(S.tab))return photo(S.tab)?S.tab:-1;if(S.need==='success')return SPH.f3?'f3':-1;if(S.need==='duo'){const t=S.sc||'s1';return SPH[t]?t:SPH.s1?'s1':SPH.s2?'s2':-1}if(S.need==='membre')return PT?'pt':-1;if(S.need==='prog')return S.tab==='progfeat'&&PF?'pf':-1;if(S.need==='offre')return PO?'po':-1;if(S.need==='capsule')return PC?'pc':-1;if(S.need==='pack')return -1;if(S.need!=='retour')return -1;const t=S.tab;const i=t==='couv'?0:/^p\d+$/.test(t)?+t.slice(1)-1:-1;return i>=0&&P[i]?i:-1};
 function cropUI(){const i=curPhoto(),on=i!==-1;$('crop').hidden=!on;{const cp=document.querySelector('#crop [data-sc]');if(cp)cp.parentElement.hidden=S.need!=='duo'}document.querySelectorAll('#formats canvas').forEach(c=>c.classList.toggle('drag',on));if(!on)return;const r=crOf(i);
-  $('c-z').value=Math.round(r.z*100);$('c-x').value=Math.round(r.x*100);$('c-y').value=Math.round(r.y*100);$('o-cz').textContent=Math.round(r.z*100)+' %';$('c-b').value=Math.round((r.b||1)*100);$('o-cb').textContent=$('c-b').value+' %';$('crop').querySelector('legend').textContent=i==='pt'?'Cadrage de la photo du membre':i==='pf'?"Cadrage de la photo de l'affiche":i==='po'?"Cadrage de la photo de l'offre":i==='pc'?'Cadrage de la photo de la capsule':i==='pa'?"Cadrage de la photo de l'animateur":'Cadrage de la photo '+(i+1)}
-$('crop').addEventListener('input',()=>{const i=curPhoto();if(i===-1)return;const r=crOf(i);r.z=$('c-z').value/100;r.x=$('c-x').value/100;r.y=$('c-y').value/100;r.b=$('c-b').value/100;$('o-cz').textContent=$('c-z').value+' %';$('o-cb').textContent=$('c-b').value+' %';queue()});
-$('c-reset').addEventListener('click',()=>{const i=curPhoto();if(i===-1)return;CR[i]={z:1,x:.5,y:.5,b:1};cropUI();draw()});
+  $('c-z').value=Math.round(r.z*100);$('c-x').value=Math.round(r.x*100);$('c-y').value=Math.round(r.y*100);$('o-cz').textContent=Math.round(r.z*100)+' %';$('c-b').value=Math.round((r.b||1)*100);$('o-cb').textContent=$('c-b').value+' %';$('crop').querySelector('legend').textContent=/^photo/.test(i)?'Cadrage de la photo pour cette affiche':i==='pt'?'Cadrage de la photo du membre':i==='pf'?"Cadrage de la photo de l'affiche":i==='po'?"Cadrage de la photo de l'offre":i==='pc'?'Cadrage de la photo de la capsule':i==='pa'?"Cadrage de la photo de l'animateur":'Cadrage de la photo '+(i+1)}
+$('crop').addEventListener('input',()=>{const i=curPhoto();if(i===-1)return;const r=crOf(i);delete r.auto;r.z=$('c-z').value/100;r.x=$('c-x').value/100;r.y=$('c-y').value/100;r.b=$('c-b').value/100;$('o-cz').textContent=$('c-z').value+' %';$('o-cb').textContent=$('c-b').value+' %';queue()});
+$('c-reset').addEventListener('click',()=>{const i=curPhoto();if(i===-1)return;CR[i]=crDef(i);cropUI();draw()});
 let drag=null;
 $('formats').addEventListener('pointerdown',e=>{const c=e.target.closest('canvas');const i=curPhoto();if(!c||i===-1)return;e.preventDefault();c.setPointerCapture(e.pointerId);const r=crOf(i);drag={c,i,sx:e.clientX,sy:e.clientY,x:r.x,y:r.y}});
 $('formats').addEventListener('pointermove',e=>{if(!drag)return;const b=drag.c.getBoundingClientRect(),im=photo(drag.i),r=crOf(drag.i);
   const fid=drag.c.id.slice(3),f=FMT[fid];const sc=Math.max(f.W/im.width,f.H/im.height)*r.z;const exW=(im.width*sc-f.W)/f.W*b.width,exH=(im.height*sc-f.H)/f.H*b.height;
-  if(exW>1)r.x=Math.min(1,Math.max(0,drag.x-(e.clientX-drag.sx)/exW));if(exH>1)r.y=Math.min(1,Math.max(0,drag.y-(e.clientY-drag.sy)/exH));cropUI();queue()});
+  delete r.auto;if(exW>1)r.x=Math.min(1,Math.max(0,drag.x-(e.clientX-drag.sx)/exW));if(exH>1)r.y=Math.min(1,Math.max(0,drag.y-(e.clientY-drag.sy)/exH));cropUI();queue()});
 const endDrag=()=>{drag=null};$('formats').addEventListener('pointerup',endDrag);$('formats').addEventListener('pointercancel',endDrag);
 
 /* ---------- Téléchargements ---------- */
@@ -5917,11 +6042,11 @@ function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('awa-st
 async function idbDo(mode,fn){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('m',mode),st=tx.objectStore('m');const r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)})}
 const fileOf=x=>x&&x._file||null;
 function mediaState(){const one=(id,ok)=>ok?(LASTF[id]&&!Array.isArray(LASTF[id])?LASTF[id]:null):null;
-  return {'f-photos':PS.map(fileOf).filter(Boolean),'f-portrait':fileOf(PTs),'f-pfphoto':fileOf(PFs),'f-opho':fileOf(POs),'f-cpho':fileOf(PCs),'f-apho':fileOf(PAs),
+  return {'f-photos':PS.map(fileOf).filter(Boolean),'f-portrait':fileOf(PTs),'f-pfphoto':fileOf(PFs),'f-opho':fileOf(POs),'f-cpho':fileOf(PCs),'f-apho':fileOf(PAs),'f-fond':fileOf(FDs),
     'f-sp1':fileOf(SPS.s1),'f-sp2':fileOf(SPS.s2),'f-sp3':fileOf(SPS.f3),'f-illu':S.illu==='custom'?fileOf(illuSrc):null,'f-logo':one('f-logo',!!venue),'f-logoent':one('f-logoent',!!LOGOE)}}
 const fsig=f=>f?f.name+':'+f.size+':'+f.lastModified:'';
 function persistMedia(){if(RESTORING)return;try{const m=mediaState();const sig=Object.entries(m).map(([k,v])=>k+'='+(Array.isArray(v)?v.map(fsig).join(','):fsig(v))).join('|');
-  const named={};['pt','pf','po','pc','pa','s1','s2','f3'].forEach(k=>{if(CR[k])named[k]=CR[k]});localStorage.setItem('awa-studio-cr',JSON.stringify({a:CR.slice(0,PS.length),n:named}));
+  const named={};['pt','pf','po','pc','pa','s1','s2','f3','photo1','photo2','photo3'].forEach(k=>{if(CR[k])named[k]=CR[k]});localStorage.setItem('awa-studio-cr',JSON.stringify({a:CR.slice(0,PS.length),n:named}));
   if(sig!==MSIG){MSIG=sig;idbDo('readwrite',st=>st.put(m,'media')).catch(()=>{})}}catch(e){}}
 setInterval(persistMedia,1500);
 async function restoreMedia(){let m=null;try{m=await idbDo('readonly',st=>st.get('media'))}catch(e){return}if(!m)return;RESTORING=true;
@@ -5937,7 +6062,7 @@ $('reset-all').addEventListener('click',async()=>{if(!confirm('Tout effacer ? La
   try{localStorage.removeItem('awa-studio');localStorage.removeItem('awa-studio-cr');await idbDo('readwrite',st=>st.clear())}catch(e){}location.reload()});
 
 /* ---------- Démarrage ---------- */
-if(S.illu==='custom')S.illu='none';ui();bankUI();outs();loadBank(S.illu);
+if(S.illu==='custom')S.illu='none';if(S.fond==='custom')S.fond=null;ui();bankUI();fondsUI();outs();loadBank(S.illu);
 window.__awaImg=(o)=>{for(const k in o){if(k==='iback')S.iback=o[k];else $('f-'+k).value=o[k]}outs()};
 document.fonts&&Promise.all(['400 40px Anton','400 40px Yellowtail','600 20px "Plus Jakarta Sans"','800 20px "Plus Jakarta Sans"','500 20px Manrope'].map(s=>document.fonts.load(s))).then(draw,draw);
 document.fonts&&document.fonts.ready.then(draw);
