@@ -378,37 +378,39 @@ figure{flex:none}
     </div>
     <p class="hint">Écrivez « non » dans une case pour que rien ne s'affiche.</p>
     <div data-need="event" id="fond-box">
-    <label id="fond-l">Photo de fond : un clic suffit</label>
+    <label id="fond-l">Image de fond</label>
+    <p class="hint">Un clic sur une photo suffit.</p>
     <div class="bank fonds" id="fonds"></div>
-    <label for="f-fond">Ou importer la vôtre (JPEG ou PNG)</label>
+    <label for="f-fond">Ou importez votre image de fond (JPEG ou PNG)</label>
     <div class="photos" id="fd-thumb"></div>
     <input id="f-fond" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif">
     <p class="hint">La même photo sert aux 3 affiches. Le filtre noir s'adapte à sa luminosité. Le cadrage se règle affiche par affiche, sous les aperçus.</p>
     </div>
     <div data-need="event" id="bank-box">
-    <label id="bank-l">Image d'illustration : un clic suffit</label>
+    <label id="bank-l">Picto affiche (PNG)</label>
+    <p class="hint">Un clic sur un picto suffit.</p>
     <div class="bank" id="bank"></div>
-    <label for="f-illu">Ou importer la vôtre (PNG détouré ou photo)</label>
+    <label for="f-illu">Ou importez votre picto affiche (PNG détouré)</label>
     <input id="f-illu" type="file" accept="image/*,.jpg,.jpeg,.png,.webp">
     </div>
     <label class="check" data-need="event retour"><input id="f-nb" type="checkbox" checked> Passer les images en noir et blanc</label>
     <fieldset class="ctl" id="illu-ctl">
-      <legend>Réglages de l'image</legend>
+      <legend>Réglages du picto affiche</legend>
       <label for="f-isize">Taille <output id="o-isize">100 %</output></label><input id="f-isize" type="range" min="30" max="320" step="5" value="100">
       <label for="f-ix">Gauche ↔ droite <output id="o-ix">0</output></label><input id="f-ix" type="range" min="-60" max="60" step="1" value="0">
       <label for="f-iy">Haut ↕ bas <output id="o-iy">0</output></label><input id="f-iy" type="range" min="-60" max="60" step="1" value="0">
       <label for="f-irot">Rotation <output id="o-irot">0°</output></label><input id="f-irot" type="range" min="-60" max="60" step="1" value="0">
       <label for="f-iop">Opacité <output id="o-iop">100 %</output></label><input id="f-iop" type="range" min="15" max="100" step="5" value="100">
-      <label class="check"><input id="f-iback" type="checkbox"> Passer l'image sous le texte</label>
-      <div class="files"><button type="button" class="btn ghost" id="i-reset">Remettre l'image par défaut</button></div>
-      <p class="hint">L'image peut dépasser du cadre : elle est simplement coupée au bord du visuel.</p>
+      <label class="check"><input id="f-iback" type="checkbox"> Passer le picto sous le texte</label>
+      <div class="files"><button type="button" class="btn ghost" id="i-reset">Remettre les réglages par défaut</button></div>
+      <p class="hint">Le picto peut dépasser du cadre : il est simplement coupé au bord du visuel.</p>
     </fieldset>
     <div data-need="event">
-    <label for="f-logo">Logo du lieu qui nous reçoit (PNG)</label>
+    <label for="f-logo">Logo partenaire (PNG)</label>
     <input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
     <div class="files"><button type="button" class="btn ghost" id="rm-logo">Retirer le logo</button></div>
     </div>
-    <p class="hint">Exemple prérempli, à remplacer par votre évènement. « Sans image » remet le tracé en pointillés.</p>
+    <p class="hint">Exemple prérempli, à remplacer par votre évènement. « Sans picto » remet le tracé en pointillés.</p>
   </form>
 </aside>
 
@@ -4689,8 +4691,8 @@ const EVENT_VIS=[
   {id:'photo2',name:'Affiche photo 2',fmts:['post','carre','story','a4']},
   {id:'photo3',name:'Affiche photo 3',fmts:['post','carre','story','a4']}
 ];
-/* Affiches photo : fonds fournis [id, nom, cadrage par affiche {1,2,3} en fraction x, y, hauteur en carré]. */
-const FONDS=[['victoire','Victoire',{1:[.5,0],2:[.3,.6],3:[.5,.2]},{1:.43}],['smash','Smash',{1:[.9,0],2:[.9,.25],3:[.8,0]}],['poignee','Poignée de main',{1:[.5,.3],2:[.5,.5],3:[.5,1]},{3:.57}],['equipe','Équipe padel',{1:[.5,0],2:[1,.2],3:[.5,0]}],['afterwork','Afterwork',{1:[.5,0],2:[1,.2],3:[.5,0]}],['stade','Au stade',{1:[.5,0],2:[1,.2],3:[.5,0]}]];
+/* Affiches photo : fonds fournis [id, nom, cadrage par affiche {1,2,3} en fraction x, y, zoom ; hauteur en carré ; descente de la photo sous le titre de l'affiche 1]. */
+const FONDS=[['victoire','Victoire',{1:[.5,0],2:[.3,.6],3:[.5,.2]},{1:.43}],['smash','Smash',{1:[.9,0],2:[.9,.25],3:[.8,0]}],['poignee','Poignée de main',{1:[.5,.3],2:[.5,.5],3:[.5,1]},{3:.57}],['equipe','Équipe padel',{1:[.5,0],2:[1,.2],3:[.5,0]}],['afterwork','Afterwork',{1:[.5,0],2:[1,.2],3:[.5,0]}],['stade','Au stade',{1:[.5,0],2:[1,.2],3:[.5,0]}],['golf','Golf',{1:[1,.7,1.4],2:[1,.9],3:[.95,1,1.2]},{1:.61}],['rugby','Rugby',{1:[.9,0],2:[.9,0],3:[.9,0]},null,.3],['dejeuner','Déjeuner',{1:[.5,.85],2:[1,.6],3:[.5,1,1.2]},{1:.7}]];
 const FAUTO={photo1:'victoire',photo2:'smash',photo3:'poignee'};
 const isAph=t=>S.need==='event'&&/^photo[123]$/.test(t);
 const NEEDS=[
@@ -5225,7 +5227,7 @@ function fondOf(v){if(S.fond==='custom'&&FDs){if(!FD.custom)FD.custom=prepFond(F
   loadFond(id);return null}
 const FQ={};function loadFond(id){return FQ[id]=FQ[id]||fetch(`fonds/${id}.webp`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{FD['_'+id]=im;ok();queue();setTimeout(cropUI,80)};im.onerror=ko;im.src=URL.createObjectURL(b)})).catch(()=>{setTimeout(()=>{delete FQ[id]},4000);toast('Photo de fond indisponible')})}
 function reFond(){for(const k in FD)if(k[0]!=='_')delete FD[k]}
-function crDef(i){const q=/^photo([123])$/.exec(i);if(!q||S.fond==='custom')return{z:1,x:.5,y:.5,b:1};const f=FONDS.find(x=>x[0]===fondId(i)),p=f?f[2][q[1]]:[.5,.5];return{z:1,x:p[0],y:p[1],b:1,auto:true}}
+function crDef(i){const q=/^photo([123])$/.exec(i);if(!q||S.fond==='custom')return{z:1,x:.5,y:.5,b:1};const f=FONDS.find(x=>x[0]===fondId(i)),p=f?f[2][q[1]]:[.5,.5];return{z:p[2]||1,x:p[0],y:p[1],b:1,auto:true}}
 const CR=[];const crOf=i=>CR[i]||(CR[i]=crDef(i));
 /* Remplit un cadre avec la photo i ; sinon l'image de la banque sur fond sable ; sinon un fond vide. */
 function frame(c,i,x,y,w,h){
@@ -5423,7 +5425,7 @@ const aphCr=(v,f)=>{const cr=crOf(v),q=f.wide&&cr.auto&&FONDS.find(x=>x[0]===fon
 /* Pose la photo puis le filtre ; une photo claire reçoit un filtre plus dense. stops : [position, opacité]. */
 function aphBg(c,f,v,stops,side){const {W,H}=f;c.fillStyle='#141414';c.fillRect(0,0,W,H);const im=photo(v),cr=aphCr(v,f);
   /* Affiche 1 : une photo sans ciel au-dessus des têtes descend sous le titre et se fond dans le noir. */
-  const low=im&&v==='photo1'&&im.height/im.width<1.42?H*(f.wide?.17:.21):0;
+  const fd=S.fond==='custom'?null:FONDS.find(x=>x[0]===fondId(v));const low=im&&v==='photo1'?fd&&fd[4]?H*fd[4]:im.height/im.width<1.42?H*(f.wide?.17:.21):0:0;
   if(im){c.save();c.beginPath();c.rect(0,low,W,H-low);c.clip();coverImg(c,im,0,low,W,H-low,cr);c.restore();
     if(low){const q=c.createLinearGradient(0,low-1,0,low+H*.24);q.addColorStop(0,'#141414');q.addColorStop(1,'rgba(20,20,20,0)');c.fillStyle=q;c.fillRect(0,low-1,W,H*.24+1)}}
   const ex=im?Math.max(0,Math.min(.38,(im.luma*(cr.b||1)-55)/255*.95)):0;const add=a=>a+(1-a)*ex;
@@ -5980,7 +5982,7 @@ function outs(){$('o-isize').textContent=$('f-isize').value+' %';$('o-ix').textC
 $('illu-ctl').addEventListener('input',e=>{if(e.target.id==='f-iback'){S.iback=e.target.checked;save()}outs()});
 $('i-reset').addEventListener('click',()=>{for(const k in IDEF)$('f-'+k).value=IDEF[k];S.iback=false;save();outs();draw()});
 $('f-logo').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadImg(f,im=>{venue=toCanvas(im,900);draw()})});
-function bankUI(){$('bank').innerHTML=BANK.map(([id,n])=>`<button type="button" data-b="${id}" aria-pressed="${S.illu===id}"><img src="bank/${id}.webp" alt="" loading="lazy">${n}</button>`).join('')+`<button type="button" class="none" data-b="none" aria-pressed="${S.illu==='none'}">Sans image</button>`}
+function bankUI(){$('bank').innerHTML=BANK.map(([id,n])=>`<button type="button" data-b="${id}" aria-pressed="${S.illu===id}"><img src="bank/${id}.webp" alt="" loading="lazy">${n}</button>`).join('')+`<button type="button" class="none" data-b="none" aria-pressed="${S.illu==='none'}">Sans picto</button>`}
 function loadBank(id){
   if(!id||id==='none'||id==='custom'){if(id!=='custom'){illuSrc=illu=null;draw()}return}
   fetch(`bank/${id}.webp`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const im=new Image();im.onload=()=>{if(S.illu!==id)return;illuSrc=im;makeIllu();draw()};im.src=URL.createObjectURL(b)}).catch(()=>toast('Image indisponible'));
